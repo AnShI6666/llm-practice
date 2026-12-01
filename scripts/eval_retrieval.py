@@ -39,20 +39,16 @@ def main() -> int:
     retriever = Retriever(embed_client, store)
 
     # 2. 加载评测集 (兼容 .json 和 .jsonl)
-    eval_path_json = Path("data/eval/questions.json")
-    eval_path_jsonl = Path("data/eval/questions.jsonl")
-    items = []
-    if eval_path_json.exists():
-        with open(eval_path_json, "r", encoding="utf-8") as f:
-            items = json.load(f)
-    elif eval_path_jsonl.exists():
-        with open(eval_path_jsonl, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.strip():
-                    items.append(json.loads(line))
-    else:
-        print("错误：找不到评测集文件 (data/eval/questions.json 或 .jsonl)")
+    eval_path = Path("eval/dataset.jsonl")
+    if not eval_path.exists():
+        print(f"错误：找不到评测集文件 {eval_path}")
         return 1
+
+    items = [
+        json.loads(line)
+        for line in eval_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
 
     # 3. 评测参数
     max_k = 5
@@ -63,6 +59,9 @@ def main() -> int:
 
     # 4. 遍历评测集
     for item in items:
+        # unanswerable 与 trap 不参与召回率，trap 留给拒答/纠错评测
+        if item["type"] in ("unanswerable", "trap"):
+            continue
         # 跳过拒答类样本
         if item.get("should_abstain", False):
             continue

@@ -39,10 +39,12 @@ def main() -> int:
         trace_dir=None,
     )
 
-    items = json.loads(
-        Path("data/eval/questions.json").read_text(encoding="utf-8")
-    )
-    items = [x for x in items if x.get("should_abstain")]
+    items = [
+        json.loads(line)
+        for line in Path("eval/dataset,jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    items = [x for x in items if x["type"] in ("unanswerable", "trap")]
 
     rows: list[dict[str, object]] = []
     for item in items:

@@ -19,6 +19,7 @@ def main() -> int:
     errors: list[str] = []
     ids: set[str] = set()
     counts: dict[str, int] = {}
+    pairs: dict[str, list[str]] = {}
 
     for line_no, line in enumerate(PATH.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -36,6 +37,9 @@ def main() -> int:
 
         qtype = item["type"]
         counts[qtype] = counts.get(qtype, 0) + 1
+        pair = item.get("cross_doc_pair")
+        if pair:
+            pairs.setdefault(pair, []).append(qid)
         if qtype not in TYPES:
             errors.append(f"{qid}: 未知 type {qtype}")
 
@@ -49,7 +53,7 @@ def main() -> int:
         raw = cache[doc_id]
 
         spans = item["gold_spans"]
-        if qtype in ("fact", "multi_hop"):
+        if qtype in ("fact", "multi_hop", "trap"):
             if not spans:
                 errors.append(f"{qid}: {qtype} 的 gold_spans 为空")
             for s, e in spans:
@@ -60,8 +64,19 @@ def main() -> int:
             if not item["gold_answer"].strip():
                 errors.append(f"{qid}: gold_answer 为空")
 
-        if qtype in ("unanswerable", "trap") and not item["should_abstain"]:
-            errors.append(f"{qid}: {qtype} 应设 should_abstain=true")
+        if qtype == "unanswerable" and not item["should_abstain"]:
+            errors.append(f"{qid}: unanswerable 应设 should_abstain=true")
+
+        if qtype in ("fact", "multi_hop", "trap") and item["should_abstain"]:
+            errors.append(f"{qid}: {qtype} 不应设 should_abstain=true")
+
+    for pair, members in pairs.items():
+        if len(members) != 2:
+            errors.append(
+                f"cross_doc_pair {pair} 应有 2 条，实际 {len(members)}: {members}"
+            )
+    if len(pairs) < 3:
+        errors.append(f"跨文档配对不足 3 组，实际 {len(pairs)} 组")
 
     print("类型统计:", counts)
     print("总数:", sum(counts.values()))
