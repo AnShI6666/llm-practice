@@ -91,10 +91,12 @@ class LLMClient:
         base_url: str = "https://api.deepseek.com",
         timeout: float = 30.0,
         max_retries: int = 4,   # 限流是 10/20/40，至少 4 次尝试才完整覆盖
+        temperature: float | None = None,
     ) -> None:
         self.model = model
         self.timeout = timeout
         self.max_retries = max_retries
+        self.temperature = temperature
         # 关键：关掉 SDK 自带的重试（默认 2），避免两层重试叠加
         self._client = OpenAI(
             api_key=api_key,
@@ -117,12 +119,18 @@ class LLMClient:
         logger.info("提问：%s", question[:50])
         last_error: LLMError | None = None
 
+        kwargs: dict[str, object] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+        }
+        if self.temperature is not None:
+            kwargs["temperature"] = self.temperature
+
         for attempt in range(1, self.max_retries + 1):
             try:
                 resp = self._client.chat.completions.create(
-                    model=self.model,
-                    messages=messages,  # type: ignore
-                    stream=False,
+                    **kwargs  # type: ignore
                 )
                 answer = resp.choices[0].message.content or ""  # type: ignore
 
