@@ -5,7 +5,7 @@
 > 生成模型：deepseek-chat
 > judge：deepseek-chat，temperature=0.0
 > 日期：2026-12-02
-> > git commit：本轮提交（见 git log）
+> git commit：本轮提交（见 git log）
 
 ## 1. 实验设置
 
