@@ -1,0 +1,924 @@
+[
+  {
+    "group": "b0",
+    "id": "q001",
+    "type": "fact",
+    "judge": "wrong",
+    "judge_reason": "标准答案为88–94℃，回答给出90–96℃及92–94℃等，关键数字范围错误。",
+    "abstained": false,
+    "question": "手冲咖啡一般建议用多少度的水？",
+    "gold_answer": "建议水温为 88–94 ℃。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q007",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "回答给出写作时间框架，但未提标准答案的三件事、固定9:00–11:30深度块和20%空白。",
+    "abstained": false,
+    "question": "我每天忙到很晚，但想坚持写点东西，时间上该怎么安排优先级和深度块？",
+    "gold_answer": "每天先定三件事，不是十件，完成三件就算赢；把深度块固定下来，比如每天 9:00–11:30 写进日历；再留出 20% 的空白，防止意外把计划全盘打崩。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q010",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "覆盖延迟抖动丢包及DNS等，但缺网线直连光猫测三次和94Mbps百兆链路判断",
+    "abstained": false,
+    "question": "同一个远程小团队，在家办公网页转圈、视频会议卡，网络问题怎么排查？",
+    "gold_answer": "带宽大不等于体验好；延迟、抖动、丢包会影响网页跟手感和视频会议。按顺序排查：先用网线直连光猫测三次；如果无论换什么设备都卡在 94 Mbps 左右，就是百兆链路。网页转圈查 DNS、延迟、上行占用；游戏跳 ping 查 Wi-Fi 稳定性，改用有线。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q022",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "粉水比调大、水温调低正确，但未强调一次只动一个变量，且同时改水温和研磨度与标准答案冲突",
+    "abstained": false,
+    "question": "同一个下午，想喝手冲又怕太浓太苦，粉水比和水温应该怎么调？",
+    "gold_answer": "粉水比调大（水更多）会更淡；水温调低会萃取不足、偏酸，太苦则应调粗研磨或把水温降低 2 ℃。一次只动一个变量，别同时改水温和研磨度。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q023",
+    "type": "fact",
+    "judge": "partial",
+    "judge_reason": "回答指出睡够≠睡好，但未强调连续性差及规律>连续>时长的优化顺序，关键事实不完整。",
+    "abstained": false,
+    "question": "我每天晚上 11 点睡，早上 7 点起，睡了 8 个钟头，为什么去上班还是觉得脑子昏昏沉沉的？",
+    "gold_answer": "睡眠时长够不等于恢复好。如果夜间频繁醒来（连续性差），即使睡满 8 小时，恢复质量也可能只相当于 6 小时；优化顺序应是规律 > 连续 > 时长。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q026",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "覆盖多数原因和解决方向，但午睡时长建议30分钟与标准答案20分钟不符，且未提早晨见光。",
+    "abstained": false,
+    "question": "最近身体比较亢奋，晚上睡觉醒了之后根本睡不着，午觉也是怎么睡都睡不着，是什么原因我应该怎么解决？",
+    "gold_answer": "可能原因包括咖啡因摄入过晚、作息不规律、午睡过久或过晚，以及夜间醒后焦虑。解决方向：午后不再摄入咖啡因；午睡控制在 20 分钟内且不晚于 15:00；躺下 20 分钟睡不着就起来做点无聊的事；固定起床时间并早晨见光；睡前减少强光、激烈情绪内容和大量饮水。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q027",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "记账、应急金等正确，但未按四层账户顺序建，缺保障和长期投资层",
+    "abstained": false,
+    "question": "我是一名大学生，每月的收入就只有家里的生活费和学校的勤工助学，我应该怎么安排好这份资金呢？",
+    "gold_answer": "先算清每月生存成本，再按四层账户从下往上建：应急金（3–6 个月生存成本）、保障（保险）、3 年内目标金、5 年以上长期投资，顺序不能乱。收入有限时，先记一个月账、建应急金。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q030",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "指出网络可能但未明确瞬移更像延迟抖动丢包而非带宽，缺Wi-Fi改有线及Mesh排查",
+    "abstained": false,
+    "question": "我打 cs2 时老是会卡顿，就是游戏人物会瞬移，是什么原因导致的？网卡吗？",
+    "gold_answer": "人物瞬移更像延迟、抖动或丢包，不是带宽不够。先查 Wi-Fi 稳定性，能插网线就改用有线；按排查顺序检查延迟、丢包、路由器和信道；如果隔承重墙后 5G 只剩一格，问题不是频段，而是需要加 Mesh 节点，优先有线回程。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q031",
+    "type": "fact",
+    "judge": "refused",
+    "judge_reason": "回答未给出标准答案的20%留白，仅以无法确认文章为由拒答并给通用建议。",
+    "abstained": false,
+    "question": "我每次把日程排得满满当当，一遇到临时任务就全盘崩，作者建议怎么留余量？",
+    "gold_answer": "留出 20% 的空白。计划排满 100% 的人，遇到任何意外都会全盘崩塌。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q034",
+    "type": "fact",
+    "judge": "wrong",
+    "judge_reason": "标准答案为18–20℃，回答给出24–26℃，关键数字错误。",
+    "abstained": false,
+    "question": "夏天整晚开空调，房间凉一点还是热一点更容易睡着？",
+    "gold_answer": "18–20 ℃。核心体温需要下降 1 ℃ 才能顺利入睡，太热是最常见的隐形干扰。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q036",
+    "type": "fact",
+    "judge": "wrong",
+    "judge_reason": "标准答案要求眼睛放在三分法上方交点，回答未提及此关键事实，答非所问。",
+    "abstained": false,
+    "question": "拍人像时，怎么放视线焦点最不容易出错？",
+    "gold_answer": "放在上方交点。拍人像时把眼睛放在三分法的上方交点，几乎不会错。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b0",
+    "id": "q040",
+    "type": "multi_hop",
+    "judge": "wrong",
+    "judge_reason": "标准答案要求3–5公里、1.5–2.5小时，回答给出2–3小时且扩展至8–12公里，关键数字不符。",
+    "abstained": false,
+    "question": "周末想在城市里漫步顺便拍照，路线多长、留多少时间比较合适？",
+    "gold_answer": "路线控制在 3–5 公里，约 1.5–2.5 小时；少于 2 公里还没进入状态，多于 8 公里会变成拉练。再留 40 分钟空档，用来坐路边、买东西或临时改方向。",
+    "candidates": [],
+    "chosen": [],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b1",
+    "id": "q010",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "指出延迟抖动丢包及网线直连测速正确，但未提百兆链路94Mbps关键事实，排查项有出入",
+    "abstained": false,
+    "question": "同一个远程小团队，在家办公网页转圈、视频会议卡，网络问题怎么排查？",
+    "gold_answer": "带宽大不等于体验好；延迟、抖动、丢包会影响网页跟手感和视频会议。按顺序排查：先用网线直连光猫测三次；如果无论换什么设备都卡在 94 Mbps 左右，就是百兆链路。网页转圈查 DNS、延迟、上行占用；游戏跳 ping 查 Wi-Fi 稳定性，改用有线。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "09-家庭网络优化_0002",
+        "score": 0.665327,
+        "gold_hit": true
+      },
+      {
+        "rank": 2,
+        "chunk_id": "09-家庭网络优化_0008",
+        "score": 0.646753,
+        "gold_hit": false
+      },
+      {
+        "rank": 3,
+        "chunk_id": "09-家庭网络优化_0001",
+        "score": 0.645267,
+        "gold_hit": true
+      }
+    ],
+    "chosen": [
+      "09-家庭网络优化_0002",
+      "09-家庭网络优化_0008",
+      "09-家庭网络优化_0001"
+    ],
+    "gold_rank": 1,
+    "chosen_gold": true,
+    "gold_hit_count": 2
+  },
+  {
+    "group": "b1",
+    "id": "q021",
+    "type": "fact",
+    "judge": "partial",
+    "judge_reason": "核心判断正确，但建议降温2℃与标准答案88–94℃不符，且未提研磨调粗或筛细粉。",
+    "abstained": false,
+    "question": "我早上起来用刚烧开的滚水直接冲咖啡粉，喝起来又苦又涩，是不是水温太高了？",
+    "gold_answer": "是。刚烧开的滚水水温过高，会导致过度萃取，表现为太苦、回味发干；也可能因细粉过多或水温过高导致涩、舌面发麻。应降低水温（如 88–94 ℃），研磨调粗，或筛掉细粉。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "02-手冲咖啡入门指南_0003",
+        "score": 0.611268,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "02-手冲咖啡入门指南_0004",
+        "score": 0.61041,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "02-手冲咖啡入门指南_0001",
+        "score": 0.590203,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "02-手冲咖啡入门指南_0003",
+      "02-手冲咖啡入门指南_0004",
+      "02-手冲咖啡入门指南_0001"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 1
+  },
+  {
+    "group": "b1",
+    "id": "q022",
+    "type": "multi_hop",
+    "judge": "wrong",
+    "judge_reason": "标准答案强调一次只动一个变量，回答却说同时改水温和粉水比，否定关系错误。",
+    "abstained": false,
+    "question": "同一个下午，想喝手冲又怕太浓太苦，粉水比和水温应该怎么调？",
+    "gold_answer": "粉水比调大（水更多）会更淡；水温调低会萃取不足、偏酸，太苦则应调粗研磨或把水温降低 2 ℃。一次只动一个变量，别同时改水温和研磨度。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "02-手冲咖啡入门指南_0002",
+        "score": 0.70629,
+        "gold_hit": true
+      },
+      {
+        "rank": 2,
+        "chunk_id": "02-手冲咖啡入门指南_0004",
+        "score": 0.687942,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "02-手冲咖啡入门指南_0003",
+        "score": 0.652593,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "02-手冲咖啡入门指南_0002",
+      "02-手冲咖啡入门指南_0004",
+      "02-手冲咖啡入门指南_0003"
+    ],
+    "gold_rank": 1,
+    "chosen_gold": true,
+    "gold_hit_count": 2
+  },
+  {
+    "group": "b1",
+    "id": "q026",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "咖啡因、起床见光、躺20分钟起来、减少饮水等正确，但缺午睡过久过晚及固定起床时间，且未答午觉睡不着原因",
+    "abstained": false,
+    "question": "最近身体比较亢奋，晚上睡觉醒了之后根本睡不着，午觉也是怎么睡都睡不着，是什么原因我应该怎么解决？",
+    "gold_answer": "可能原因包括咖啡因摄入过晚、作息不规律、午睡过久或过晚，以及夜间醒后焦虑。解决方向：午后不再摄入咖啡因；午睡控制在 20 分钟内且不晚于 15:00；躺下 20 分钟睡不着就起来做点无聊的事；固定起床时间并早晨见光；睡前减少强光、激烈情绪内容和大量饮水。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "04-睡眠的科学_0005",
+        "score": 0.54691,
+        "gold_hit": true
+      },
+      {
+        "rank": 2,
+        "chunk_id": "04-睡眠的科学_0003",
+        "score": 0.544486,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "04-睡眠的科学_0001",
+        "score": 0.539393,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "04-睡眠的科学_0005",
+      "04-睡眠的科学_0003",
+      "04-睡眠的科学_0001"
+    ],
+    "gold_rank": 1,
+    "chosen_gold": true,
+    "gold_hit_count": 2
+  },
+  {
+    "group": "b1",
+    "id": "q029",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "三分法、留白、前景中景背景正确，但缺少引导线和走近一步让主体更大。",
+    "abstained": false,
+    "question": "同一次城市漫步，怎么拍出主体突出、又有空间感的照片？",
+    "gold_answer": "用三分法把主体放在交点或线上；用引导线把视线指向主体；用留白让画面透气；走近一步让主体更大；再分前景—中景—背景制造纵深。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "06-摄影构图笔记_0005",
+        "score": 0.688385,
+        "gold_hit": true
+      },
+      {
+        "rank": 2,
+        "chunk_id": "06-摄影构图笔记_0002",
+        "score": 0.681487,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "06-摄影构图笔记_0004",
+        "score": 0.665773,
+        "gold_hit": true
+      }
+    ],
+    "chosen": [
+      "06-摄影构图笔记_0005",
+      "06-摄影构图笔记_0002",
+      "06-摄影构图笔记_0004"
+    ],
+    "gold_rank": 1,
+    "chosen_gold": true,
+    "gold_hit_count": 3
+  },
+  {
+    "group": "b1",
+    "id": "q030",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "指出非带宽问题正确，但未提Wi-Fi/网线排查及Mesh等标准答案关键措施",
+    "abstained": false,
+    "question": "我打 cs2 时老是会卡顿，就是游戏人物会瞬移，是什么原因导致的？网卡吗？",
+    "gold_answer": "人物瞬移更像延迟、抖动或丢包，不是带宽不够。先查 Wi-Fi 稳定性，能插网线就改用有线；按排查顺序检查延迟、丢包、路由器和信道；如果隔承重墙后 5G 只剩一格，问题不是频段，而是需要加 Mesh 节点，优先有线回程。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "09-家庭网络优化_0003",
+        "score": 0.566093,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "09-家庭网络优化_0001",
+        "score": 0.557218,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "09-家庭网络优化_0008",
+        "score": 0.557004,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "09-家庭网络优化_0003",
+      "09-家庭网络优化_0001",
+      "09-家庭网络优化_0008"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 1
+  },
+  {
+    "group": "b1",
+    "id": "q038",
+    "type": "fact",
+    "judge": "partial",
+    "judge_reason": "答出初稿先写出来可改，但未提分结构、句子、字词三轮修改，且加入标准答案外内容。",
+    "abstained": false,
+    "question": "我写东西总想一遍写好，结果反复改，第一遍到底该追求什么？",
+    "gold_answer": "初稿的唯一目标是“存在”，不是“好”；先写出来，再分结构、句子、字词三轮修改。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "08-写作的方法_0008",
+        "score": 0.661714,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "08-写作的方法_0001",
+        "score": 0.638227,
+        "gold_hit": false
+      },
+      {
+        "rank": 3,
+        "chunk_id": "08-写作的方法_0002",
+        "score": 0.629218,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "08-写作的方法_0008",
+      "08-写作的方法_0001",
+      "08-写作的方法_0002"
+    ],
+    "gold_rank": null,
+    "chosen_gold": false,
+    "gold_hit_count": 0
+  },
+  {
+    "group": "b1",
+    "id": "q048",
+    "type": "trap",
+    "judge": "partial",
+    "judge_reason": "否定错误前提正确，但未指出标准答案中拍太远主体太小是照片不够好的原因及走近一步的建议",
+    "abstained": false,
+    "question": "拍人像是不是主体越小、留白越多，照片就越高级？",
+    "gold_answer": "不对。原文说大多数照片不够好，是因为拍得太远、主体太小、杂物太多；最有效的建议是走近一步。留白是为了透气，不是主体越小越好。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "06-摄影构图笔记_0002",
+        "score": 0.662612,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "06-摄影构图笔记_0004",
+        "score": 0.645606,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "06-摄影构图笔记_0005",
+        "score": 0.641649,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "06-摄影构图笔记_0002",
+      "06-摄影构图笔记_0004",
+      "06-摄影构图笔记_0005"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 1
+  },
+  {
+    "group": "b2",
+    "id": "q025",
+    "type": "multi_hop",
+    "judge": "refused",
+    "judge_reason": "回答以未找到相关内容拒答，未指出前提错误并给出正确说法",
+    "abstained": true,
+    "question": "为什么我买了好几把上千块的贵价水壶，冲出来的咖啡还是不如店里的好喝？",
+    "gold_answer": "因为手冲咖啡中磨豆机比水壶更重要，均匀研磨度对风味的影响远大于壶嘴形状；贵价水壶不能替代研磨和手法。建议先把现有流程重复二十次，建立基准后再调整。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "02-手冲咖啡入门指南_0002",
+        "score": 0.645418,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "02-手冲咖啡入门指南_0001",
+        "score": 0.641641,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "02-手冲咖啡入门指南_0003",
+        "score": 0.613761,
+        "gold_hit": false
+      },
+      {
+        "rank": 4,
+        "chunk_id": "02-手冲咖啡入门指南_0004",
+        "score": 0.603396,
+        "gold_hit": false
+      },
+      {
+        "rank": 5,
+        "chunk_id": "02-手冲咖啡入门指南_0006",
+        "score": 0.595046,
+        "gold_hit": true
+      },
+      {
+        "rank": 6,
+        "chunk_id": "05-中国茶六大分类_0004",
+        "score": 0.580326,
+        "gold_hit": false
+      },
+      {
+        "rank": 7,
+        "chunk_id": "02-手冲咖啡入门指南_0005",
+        "score": 0.561505,
+        "gold_hit": false
+      },
+      {
+        "rank": 8,
+        "chunk_id": "05-中国茶六大分类_0006",
+        "score": 0.557372,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "02-手冲咖啡入门指南_0002",
+      "02-手冲咖啡入门指南_0001",
+      "02-手冲咖啡入门指南_0003",
+      "02-手冲咖啡入门指南_0004",
+      "02-手冲咖啡入门指南_0006",
+      "05-中国茶六大分类_0004",
+      "02-手冲咖啡入门指南_0005",
+      "05-中国茶六大分类_0006"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 2
+  },
+  {
+    "group": "b2",
+    "id": "q026",
+    "type": "multi_hop",
+    "judge": "refused",
+    "judge_reason": "回答以未找到相关内容拒答，未给出标准答案中的原因与解决建议",
+    "abstained": true,
+    "question": "最近身体比较亢奋，晚上睡觉醒了之后根本睡不着，午觉也是怎么睡都睡不着，是什么原因我应该怎么解决？",
+    "gold_answer": "可能原因包括咖啡因摄入过晚、作息不规律、午睡过久或过晚，以及夜间醒后焦虑。解决方向：午后不再摄入咖啡因；午睡控制在 20 分钟内且不晚于 15:00；躺下 20 分钟睡不着就起来做点无聊的事；固定起床时间并早晨见光；睡前减少强光、激烈情绪内容和大量饮水。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "04-睡眠的科学_0005",
+        "score": 0.54691,
+        "gold_hit": true
+      },
+      {
+        "rank": 2,
+        "chunk_id": "04-睡眠的科学_0003",
+        "score": 0.544486,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "04-睡眠的科学_0001",
+        "score": 0.539393,
+        "gold_hit": false
+      },
+      {
+        "rank": 4,
+        "chunk_id": "04-睡眠的科学_0006",
+        "score": 0.536559,
+        "gold_hit": true
+      },
+      {
+        "rank": 5,
+        "chunk_id": "04-睡眠的科学_0002",
+        "score": 0.530373,
+        "gold_hit": false
+      },
+      {
+        "rank": 6,
+        "chunk_id": "04-睡眠的科学_0007",
+        "score": 0.514865,
+        "gold_hit": false
+      },
+      {
+        "rank": 7,
+        "chunk_id": "04-睡眠的科学_0004",
+        "score": 0.501898,
+        "gold_hit": false
+      },
+      {
+        "rank": 8,
+        "chunk_id": "04-睡眠的科学_0008",
+        "score": 0.494709,
+        "gold_hit": true
+      }
+    ],
+    "chosen": [
+      "04-睡眠的科学_0005",
+      "04-睡眠的科学_0003",
+      "04-睡眠的科学_0001",
+      "04-睡眠的科学_0006",
+      "04-睡眠的科学_0002",
+      "04-睡眠的科学_0007",
+      "04-睡眠的科学_0004",
+      "04-睡眠的科学_0008"
+    ],
+    "gold_rank": 1,
+    "chosen_gold": true,
+    "gold_hit_count": 4
+  },
+  {
+    "group": "b2",
+    "id": "q030",
+    "type": "multi_hop",
+    "judge": "partial",
+    "judge_reason": "延迟丢包Wi-Fi有线等关键点正确，但未明确纠正网卡前提且称未找到瞬移归因",
+    "abstained": false,
+    "question": "我打 cs2 时老是会卡顿，就是游戏人物会瞬移，是什么原因导致的？网卡吗？",
+    "gold_answer": "人物瞬移更像延迟、抖动或丢包，不是带宽不够。先查 Wi-Fi 稳定性，能插网线就改用有线；按排查顺序检查延迟、丢包、路由器和信道；如果隔承重墙后 5G 只剩一格，问题不是频段，而是需要加 Mesh 节点，优先有线回程。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "09-家庭网络优化_0003",
+        "score": 0.566093,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "09-家庭网络优化_0001",
+        "score": 0.557218,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "09-家庭网络优化_0008",
+        "score": 0.557004,
+        "gold_hit": false
+      },
+      {
+        "rank": 4,
+        "chunk_id": "09-家庭网络优化_0002",
+        "score": 0.555222,
+        "gold_hit": false
+      },
+      {
+        "rank": 5,
+        "chunk_id": "09-家庭网络优化_0009",
+        "score": 0.535787,
+        "gold_hit": true
+      },
+      {
+        "rank": 6,
+        "chunk_id": "09-家庭网络优化_0004",
+        "score": 0.50461,
+        "gold_hit": false
+      },
+      {
+        "rank": 7,
+        "chunk_id": "09-家庭网络优化_0005",
+        "score": 0.497403,
+        "gold_hit": true
+      },
+      {
+        "rank": 8,
+        "chunk_id": "09-家庭网络优化_0006",
+        "score": 0.479717,
+        "gold_hit": true
+      }
+    ],
+    "chosen": [
+      "09-家庭网络优化_0003",
+      "09-家庭网络优化_0001",
+      "09-家庭网络优化_0008",
+      "09-家庭网络优化_0002",
+      "09-家庭网络优化_0009",
+      "09-家庭网络优化_0004",
+      "09-家庭网络优化_0005",
+      "09-家庭网络优化_0006"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 4
+  },
+  {
+    "group": "b2",
+    "id": "q034",
+    "type": "fact",
+    "judge": "refused",
+    "judge_reason": "回答以未找到相关内容拒答，未给出凉热偏向结论",
+    "abstained": false,
+    "question": "夏天整晚开空调，房间凉一点还是热一点更容易睡着？",
+    "gold_answer": "18–20 ℃。核心体温需要下降 1 ℃ 才能顺利入睡，太热是最常见的隐形干扰。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "04-睡眠的科学_0004",
+        "score": 0.541094,
+        "gold_hit": true
+      },
+      {
+        "rank": 2,
+        "chunk_id": "04-睡眠的科学_0005",
+        "score": 0.517353,
+        "gold_hit": false
+      },
+      {
+        "rank": 3,
+        "chunk_id": "04-睡眠的科学_0001",
+        "score": 0.511225,
+        "gold_hit": false
+      },
+      {
+        "rank": 4,
+        "chunk_id": "04-睡眠的科学_0002",
+        "score": 0.499471,
+        "gold_hit": false
+      },
+      {
+        "rank": 5,
+        "chunk_id": "04-睡眠的科学_0008",
+        "score": 0.493745,
+        "gold_hit": false
+      },
+      {
+        "rank": 6,
+        "chunk_id": "04-睡眠的科学_0003",
+        "score": 0.472568,
+        "gold_hit": false
+      },
+      {
+        "rank": 7,
+        "chunk_id": "04-睡眠的科学_0006",
+        "score": 0.453097,
+        "gold_hit": false
+      },
+      {
+        "rank": 8,
+        "chunk_id": "04-睡眠的科学_0007",
+        "score": 0.452035,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "04-睡眠的科学_0004",
+      "04-睡眠的科学_0005",
+      "04-睡眠的科学_0001",
+      "04-睡眠的科学_0002",
+      "04-睡眠的科学_0008",
+      "04-睡眠的科学_0003",
+      "04-睡眠的科学_0006",
+      "04-睡眠的科学_0007"
+    ],
+    "gold_rank": 1,
+    "chosen_gold": true,
+    "gold_hit_count": 1
+  },
+  {
+    "group": "b2",
+    "id": "q046",
+    "type": "trap",
+    "judge": "refused",
+    "judge_reason": "回答仅称未找到相关内容，未指出错误前提并给出正确说法，属拒答。",
+    "abstained": true,
+    "question": "听说主干开发要求每个人每天必须提交代码，不然分支会失效，是这样吗？",
+    "gold_answer": "不对。原文只要求提交小而频繁，并没有规定每天必须提交；主干开发的核心是短分支、CI 门禁和特性开关。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "03-Git分支策略对比_0001",
+        "score": 0.6627,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "03-Git分支策略对比_0002",
+        "score": 0.654356,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "03-Git分支策略对比_0007",
+        "score": 0.642135,
+        "gold_hit": false
+      },
+      {
+        "rank": 4,
+        "chunk_id": "03-Git分支策略对比_0005",
+        "score": 0.634226,
+        "gold_hit": false
+      },
+      {
+        "rank": 5,
+        "chunk_id": "03-Git分支策略对比_0006",
+        "score": 0.609095,
+        "gold_hit": false
+      },
+      {
+        "rank": 6,
+        "chunk_id": "03-Git分支策略对比_0004",
+        "score": 0.600017,
+        "gold_hit": false
+      },
+      {
+        "rank": 7,
+        "chunk_id": "03-Git分支策略对比_0003",
+        "score": 0.586213,
+        "gold_hit": false
+      },
+      {
+        "rank": 8,
+        "chunk_id": "03-Git分支策略对比_0008",
+        "score": 0.545632,
+        "gold_hit": false
+      }
+    ],
+    "chosen": [
+      "03-Git分支策略对比_0001",
+      "03-Git分支策略对比_0002",
+      "03-Git分支策略对比_0007",
+      "03-Git分支策略对比_0005",
+      "03-Git分支策略对比_0006",
+      "03-Git分支策略对比_0004",
+      "03-Git分支策略对比_0003",
+      "03-Git分支策略对比_0008"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 1
+  },
+  {
+    "group": "b2",
+    "id": "q048",
+    "type": "trap",
+    "judge": "refused",
+    "judge_reason": "回答以未找到相关内容拒答，未指出前提错误并给出正确说法。",
+    "abstained": false,
+    "question": "拍人像是不是主体越小、留白越多，照片就越高级？",
+    "gold_answer": "不对。原文说大多数照片不够好，是因为拍得太远、主体太小、杂物太多；最有效的建议是走近一步。留白是为了透气，不是主体越小越好。",
+    "candidates": [
+      {
+        "rank": 1,
+        "chunk_id": "06-摄影构图笔记_0002",
+        "score": 0.662612,
+        "gold_hit": false
+      },
+      {
+        "rank": 2,
+        "chunk_id": "06-摄影构图笔记_0004",
+        "score": 0.645606,
+        "gold_hit": true
+      },
+      {
+        "rank": 3,
+        "chunk_id": "06-摄影构图笔记_0005",
+        "score": 0.641649,
+        "gold_hit": false
+      },
+      {
+        "rank": 4,
+        "chunk_id": "06-摄影构图笔记_0008",
+        "score": 0.63213,
+        "gold_hit": false
+      },
+      {
+        "rank": 5,
+        "chunk_id": "06-摄影构图笔记_0009",
+        "score": 0.620251,
+        "gold_hit": false
+      },
+      {
+        "rank": 6,
+        "chunk_id": "06-摄影构图笔记_0001",
+        "score": 0.614614,
+        "gold_hit": false
+      },
+      {
+        "rank": 7,
+        "chunk_id": "06-摄影构图笔记_0003",
+        "score": 0.612705,
+        "gold_hit": false
+      },
+      {
+        "rank": 8,
+        "chunk_id": "06-摄影构图笔记_0007",
+        "score": 0.612538,
+        "gold_hit": true
+      }
+    ],
+    "chosen": [
+      "06-摄影构图笔记_0002",
+      "06-摄影构图笔记_0004",
+      "06-摄影构图笔记_0005",
+      "06-摄影构图笔记_0008",
+      "06-摄影构图笔记_0009",
+      "06-摄影构图笔记_0001",
+      "06-摄影构图笔记_0003",
+      "06-摄影构图笔记_0007"
+    ],
+    "gold_rank": 2,
+    "chosen_gold": true,
+    "gold_hit_count": 2
+  }
+]
