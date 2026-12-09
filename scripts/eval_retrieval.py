@@ -19,7 +19,7 @@ from core.retrieval import (
     RetrieverLike,
 )
 from core.vector_store import VectorStore
-
+from core.reranker import RerankRetriever, ZhipuReranker
 
 def check_hit(chunk: Chunk, gold_doc: str, gold_spans: list[list[int]]) -> bool:
     """判断检索出的块是否命中了金标区间（区间有交集）。"""
@@ -36,7 +36,7 @@ def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="检索评测")
     parser.add_argument(
         "--retriever",
-        choices=("dense", "bm25", "hybrid"),
+        choices=("dense", "bm25", "hybrid", "hybrid_rerank"),
         default="dense",
         help="检索器类型（默认 dense）",
     )
@@ -75,6 +75,15 @@ def _build_retriever(
     if name == "hybrid":
         sparse = BM25Retriever(BM25Index(store.chunks))
         return HybridRetriever(dense, sparse)
+    if name == "hybrid_rerank":
+        sparse = BM25Retriever(BM25Index(store.chunks))
+        hybrid = HybridRetriever(dense, sparse)
+        return RerankRetriever(
+            hybrid,
+            ZhipuReranker(api_key=cfg.zhipu_api_key),
+            recall_k=20,
+            top_k=5,
+        )
     raise ValueError(f"未知检索器: {name}")
 
 
@@ -209,6 +218,12 @@ def main() -> int:
         f"({metrics['R@5']}/{total_eval_count})"
     )
     print(f"MRR:      {metrics['MRR'] / total_eval_count:.3f}")
+
+    if isinstance(retriever, RerankRetriever) and retriever.rerank_calls:
+        print("\n=== Rerank 延迟 ===")
+        print(f"调用次数: {retriever.rerank_calls}")
+        print(f"总耗时:   {retriever.total_rerank_ms / 1000:.2f} s")
+        print(f"平均延迟: {retriever.avg_rerank_ms:.0f} ms/query")
 
     print("\n=== 按类型分组 ===")
     for q_type, stats in group_stats.items():
