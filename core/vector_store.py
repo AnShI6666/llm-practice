@@ -45,6 +45,11 @@ class VectorStore:
             out.append((self._chunks[i], float(score)))
         return out
 
+    @property
+    def chunks(self) -> list[Chunk]:
+        """返回索引中的块列表副本，供 BM25 等其他检索器复用。"""
+        return list(self._chunks)
+
     def save(self, path: Path) -> None:
         """保存索引与块元数据。"""
         path.parent.mkdir(parents=True, exist_ok=True)
