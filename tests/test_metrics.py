@@ -122,9 +122,44 @@ def test_compute_group_metrics() -> None:
     assert metrics["success_rate"] == 1 / 3
     assert metrics["abstention_recall"] == 1.0
     assert metrics["false_abstention_rate"] == 0.0
+    assert metrics["recall_at_1"] == 1 / 3
+    assert metrics["recall_at_3"] == 1 / 3
+    assert metrics["recall_at_1_main"] == 0.5
+    assert metrics["recall_at_3_main"] == 0.5
     assert metrics["recall_at_5_main"] == 0.5
     assert metrics["recall_at_5_trap"] == 0.0
     assert metrics["mrr"] == 1 / 3
+
+
+def test_recall_at_1_and_3_use_first_gold_rank() -> None:
+    records = [
+        make_record(
+            type_="fact",
+            should_abstain=False,
+            verdict="correct",
+            retrieval={"rank": 1, "recall": 1, "rr": 1.0},
+        ),
+        make_record(
+            type_="fact",
+            should_abstain=False,
+            verdict="correct",
+            retrieval={"rank": 3, "recall": 1, "rr": 1 / 3},
+        ),
+        make_record(
+            type_="fact",
+            should_abstain=False,
+            verdict="wrong",
+            retrieval={"rank": None, "recall": 0, "rr": 0.0},
+        ),
+    ]
+
+    metrics = compute_group_metrics(records)
+
+    assert metrics["recall_at_1"] == 1 / 3
+    assert metrics["recall_at_3"] == 2 / 3
+    assert metrics["recall_at_5"] == 2 / 3
+    assert metrics["recall_at_1_main"] == 1 / 3
+    assert metrics["recall_at_3_main"] == 2 / 3
 
 
 def test_missing_judge_does_not_count_as_correct() -> None:

@@ -71,9 +71,25 @@ def _verdict(record: dict[str, Any]) -> str | None:
 def _abstained(record: dict[str, Any]) -> bool:
     return bool(_answer(record).get("abstained", False))
 
+
 def _refused(record: dict[str, Any]) -> bool:
     """judge 判 refused，或规则层 answer.abstained 为真。"""
     return _abstained(record) or _verdict(record) == "refused"
+
+
+def _recall_at_k(items: list[dict[str, Any]], k: int) -> float | None:
+    """按 first_gold_rank 计算 Recall@k；rank=None 记为未命中。"""
+    values: list[float] = []
+    for item in items:
+        retrieval = _retrieval(item)
+        rank = retrieval.get("rank") if retrieval is not None else None
+        values.append(
+            1.0
+            if isinstance(rank, int) and 1 <= rank <= k
+            else 0.0
+        )
+    return _mean(values)
+
 
 def compute_group_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
     """计算一组的全部指标。"""
@@ -164,8 +180,12 @@ def compute_group_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
         "correct_n": correct_n,
         "abstention_recall": abstention_recall,
         "false_abstention_rate": false_abstention_rate,
+        "recall_at_1": _recall_at_k(span_records, 1),
+        "recall_at_3": _recall_at_k(span_records, 3),
         "recall_at_5": _mean(recalls(span_records)),
         "mrr": _mean(reciprocal_ranks(span_records)),
+        "recall_at_1_main": _recall_at_k(main_records, 1),
+        "recall_at_3_main": _recall_at_k(main_records, 3),
         "recall_at_5_main": _mean(recalls(main_records)),
         "mrr_main": _mean(reciprocal_ranks(main_records)),
         "recall_at_5_trap": _mean(recalls(trap_records)),

@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 from collections import defaultdict
 from typing import Any, DefaultDict
@@ -89,6 +90,8 @@ def _build_retriever(
 
 def main() -> int:
     args = _parse_args()
+    first_ranks: list[int] = []
+    retrieval_total_ms = 0.0
 
     # 1. 初始化配置和检索器
     try:
@@ -142,7 +145,9 @@ def main() -> int:
         gold_doc = item["gold_doc"]
         gold_spans = item["gold_spans"]
         # 检索前 5 个
+        start = time.perf_counter()
         results = retriever.retrieve(item["question"], top_k=max_k)
+        retrieval_total_ms += (time.perf_counter() - start) * 1000
 
         if args.show_top5:
             print(f"[{item['id']}] {item['question']}")
@@ -183,6 +188,7 @@ def main() -> int:
 
         # 计算指标
         if first_hit_rank is not None:
+            first_ranks.append(first_hit_rank)
             if first_hit_rank == 1:
                 metrics["R@1"] += 1
             if first_hit_rank <= 3:
@@ -218,12 +224,32 @@ def main() -> int:
         f"({metrics['R@5']}/{total_eval_count})"
     )
     print(f"MRR:      {metrics['MRR'] / total_eval_count:.3f}")
+    avg_retrieval_ms = retrieval_total_ms / total_eval_count
+    print(f"平均检索延迟: {avg_retrieval_ms:.2f} ms/query")
+
+    if isinstance(retriever, RerankRetriever):
+        print(f"其中 rerank: {retriever.avg_rerank_ms:.2f} ms/query")
+        print(
+            f"基础检索: "
+            f"{avg_retrieval_ms - retriever.avg_rerank_ms:.2f} ms/query"
+        )
+
+    hit_count = len(first_ranks)
+
+    if hit_count == total_eval_count:
+        print(f"min_k（100% 召回）: {max(first_ranks)}")
+    else:
+        missing = total_eval_count - hit_count
+        print(
+            f"min_k（100% 召回）: 不可达"
+            f"（top{max_k} 内 {missing} 条未命中）"
+        )
 
     if isinstance(retriever, RerankRetriever) and retriever.rerank_calls:
         print("\n=== Rerank 延迟 ===")
         print(f"调用次数: {retriever.rerank_calls}")
         print(f"总耗时:   {retriever.total_rerank_ms / 1000:.2f} s")
-        print(f"平均延迟: {retriever.avg_rerank_ms:.0f} ms/query")
+        print(f"平均延迟: {retriever.avg_rerank_ms:.2f} ms/query")
 
     print("\n=== 按类型分组 ===")
     for q_type, stats in group_stats.items():
