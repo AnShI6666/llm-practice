@@ -1,9 +1,9 @@
 # llm-practice
 
-> 一个练习项目：把「调用大模型 → 错误分类与重试 → 文档加载 → 文本分块 → 向量化 → FAISS 检索 → 检索评测」做成**可复用、可测试、可度量**的代码。
+> 一个练习项目：把「调用大模型 → 错误分类与重试 → 文档加载 → 文本分块 → 向量化 → FAISS 检索 → 带引用/可拒答 RAG → 可复现评测与优化」做成**可复用、可测试、可度量**的代码。
 >
-> **当前已完成**：第 1 阶段（配置 / LLM 客户端 / 日志 / 命令行）、第 5 周（Markdown·PDF 解析 + 三种分块策略 + 对比实验）、第 6 周（智谱 `embedding-3` 向量化 + FAISS 索引 + 25 条评测集与 Recall 评测）。
-> **尚未实现**：带引用的端到端回答、拒答、50 条正式评测集、rerank、Agent——见[第 9 节](#9-路线图与已知限制)。
+> **当前已完成**：第 1 阶段（配置 / LLM 客户端 / 日志 / 命令行）、第 5 周（Markdown·PDF 解析 + 三种分块策略 + 对比实验）、第 6 周（智谱 `embedding-3` 向量化 + FAISS 索引）、第 7 周（带引用与拒答的端到端 RAG）、第 8 周（50 条评测集 + 三组 baseline + LLM-as-judge）、第 9 周（BM25 + RRF + rerank 消融、prompt v2、预算实验与报告 v2）。
+> **尚未实现**：FastAPI / Docker / 界面、手搓 Agent —— 见[第 9 节](#9-路线图与评测现状)。
 
 ## 0. 30 秒看懂现在能做什么
 
@@ -13,10 +13,12 @@
 | 把 Markdown / PDF 解析成统一的 `Document`，再切块（fixed / recursive / semantic） | `core/loaders/` + `core/ingest.py` |
 | 对 10 篇语料跑分块对比实验（5 个指标） | `python scripts/compare_chunking.py` |
 | 用智谱 `embedding-3`（1024 维）建 FAISS 向量索引 | `python scripts/build_index.py` |
-| 用 25 条评测集算 Recall@1/@3/@5 与 MRR | `python scripts/eval_retrieval.py` |
-| 42 个单元测试（全部离线、不消耗 API 额度） | `python -m pytest` |
+| 带引用、拒答和上下文预算裁剪的 RAG 问答 | `python scripts/ask.py "手冲咖啡水温多少合适？"` |
+| 用 50 条评测集跑 B0/B1/B2 端到端评测 | `python eval/run_eval.py --groups b0,b1,b2` |
+| R0–R3 检索消融（dense / BM25 / hybrid / rerank） | `python scripts/eval_retrieval.py --retriever hybrid_rerank` |
+| 110 个单元测试（全部离线、不消耗 API 额度） | `python -m pytest` |
 
-当前检索结果（16 条可评测样本）：**Recall@1 68.8%、Recall@3 100%、Recall@5 100%、MRR 0.844**。完整分析与局限性见 [docs/retrieval-report.md](docs/retrieval-report.md)；**Recall@5 已饱和，不能当作「检索能力达标」的证据**（原因见第 9.2 节）。
+当前检索消融（30 条可回答样本）：R0 dense 的 Recall@1 70.0%、MRR 0.842；R3 混合检索 + rerank 的 Recall@1 80.0%、MRR 0.900、最小 k=2。完整分析与负结果见 [docs/retrieval-report-v2.md](docs/retrieval-report-v2.md)；**Recall@5 已饱和，不能当作「检索能力达标」的证据**（原因见第 9.3 节）。
 
 ---
 
@@ -33,12 +35,12 @@
 | 向量化接口不稳定、维度悄悄变了 | `EmbeddingClient` 对返回做**数量 + 维度自检**，429/5xx 才重试，4xx 立刻失败 |
 | 不同格式文档各写一套解析 | `DocumentLoader` 抽象基类 + 统一 `Document` 模型（markdown / pdf） |
 | 分块参数靠拍脑袋 | 三种策略可切换 + 可复现的对比实验 + 指标报告 |
-| 「分块看起来不错」但检索效果未知 | 建索引 + 25 条带金标区间的评测集 + Recall/MRR 报告 |
+| 「分块看起来不错」但检索效果未知 | 建索引 + 50 条带金标区间和 gold_answer 的评测集 + Recall/MRR 报告 |
 | 换了分块策略，评测就失效 | 金标用**原文字符区间**标注，与块边界解耦，换策略仍可评测 |
-| 改了代码不知道有没有坏 | 42 个 pytest 用例 + `conftest.py` 共享 fixture，全部离线可跑 |
+| 改了代码不知道有没有坏 | 110 个 pytest 用例 + `conftest.py` 共享 fixture，全部离线可跑 |
 | 出问题看不到过程 | 控制台 + 滚动文件日志（`logs/app.log`），格式含模块名与行号 |
 
-**定位**：学习项目，重点是把「可复用的地基 + 可量化的实验」做出来，而不是功能完整的问答产品。目前完成的是 RAG 的**前半段**（数据准备 + 检索），还没有「生成带引用的回答」这一后半段。
+**定位**：学习项目，重点是把「可复用的地基 + 可量化的实验」做出来，而不是功能完整的问答产品。目前已经打通「检索 → 带引用生成 → 拒答 → 评测 → 失败分析 → 优化消融」的闭环，但仍是 10 篇小语料、50 条小样本上的方向性结论。
 
 ---
 
@@ -59,18 +61,23 @@
 | 摄入编排 | `core/ingest.py` → `ingest()` / `pick_loader()` | 自动选 loader + 按策略分发 chunker，返回 `list[Chunk]` |
 | Embedding 客户端 | `core/embedding.py` → `EmbeddingClient` | 智谱 `embedding-3`，默认 1024 维，批量 ≤64 条；维度/数量自检；429/5xx/超时最多尝试 3 次（失败后等待 1、2 秒） |
 | 向量存储 | `core/vector_store.py` → `VectorStore` | FAISS `IndexFlatIP` + L2 归一化（等价余弦相似度）；`add` / `search` / `save` / `load`；索引与块元数据分两个文件落盘 |
-| 检索器 | `core/retrieval.py` → `Retriever.retrieve()` | 问题 → 向量 → top-k 块（含相似度分数） |
+| 检索器 | `core/retrieval.py`、`core/bm25.py`、`core/reranker.py` | dense、BM25、hybrid（RRF）、rerank 包装器；`recall_k` 与 `top_k` 分离 |
+| 带引用 RAG | `core/rag.py`、`core/generator.py`、`core/prompts.py` | 检索 → 上下文预算裁剪 → prompt → 回答 → 引用解析 / 拒答判定 |
+| 上下文预算 | `core/context.py` | 按 score、token budget、floor 三种策略保留检索块；B2 默认 top-8 / 8000 tokens |
 | 建索引脚本 | `scripts/build_index.py` | 解析 `data/raw/test_corpus/*.md` → semantic 500/50 切块 → 批量向量化 → 保存 `data/index/faiss.*`，打印块数/耗时/预估成本 |
-| 检索评测脚本 | `scripts/eval_retrieval.py` | 计算 Recall@1/@3/@5、MRR，按题型分组，打印失败样本；自动跳过 `should_abstain` 样本 |
-| 评测集 | `data/eval/questions.json` | 25 条：fact 9 / multi_hop 7 / unanswerable 5 / trap 4；金标为文档内字符区间 |
-| 评测集辅助脚本 | `scripts/generate_eval.py`、`validate_eval.py`、`fix_gold_spans.py` | 生成 20 条种子题并回填 `gold_spans`、人工核对切片、补齐 5 条缺失区间（合计 25 条） |
-| 实验报告 | `docs/chunking-report.md`、`docs/retrieval-report.md` | 分块策略对比；检索指标、瓶颈诊断与优化方向 |
-| 单元测试 | `tests/` + `pyproject.toml` | 42 个用例（10 个测试文件），覆盖配置、异常、重试、模型、加载器、分块、编排、embedding、向量库、命中判定 |
+| 检索评测脚本 | `scripts/eval_retrieval.py` | dense / bm25 / hybrid / hybrid_rerank 四种模式；计算 Recall@1/@3/@5、MRR、延迟 |
+| 端到端评测 | `eval/run_eval.py` | B0/B1/B2（及 B2 的预算、top-k、rerank 变体）一条命令跑 50 条；可导出 `--out` |
+| 评测集 | `eval/dataset.jsonl` | 50 条：fact 18 / multi_hop 12 / unanswerable 10 / trap 10；含 `gold_spans`、`gold_answer`、`should_abstain` |
+| LLM-as-judge | `eval/judge.py`、`eval/citation_judge.py` | 固定 `deepseek-chat`，输出 JSON；分别判 answer correctness 和 citation support |
+| 失败归因 | `scripts/analyze_failures.py`、`docs/failure-analysis.md` | 把 B0/B1/B2 的失败按 OVER_ABSTAIN / CROSS_CHUNK / TRAP_NOT_CORRECTED 等归类 |
+| 评测维护脚本 | `scripts/validate_dataset_v2.py`、`retry_failed.py`、`recompute_metrics.py`、`score_citations.py` | 校验 50 条集、补跑失败项、无 API 重算指标、重跑 M2 |
+| 实验报告 | `docs/chunking-report.md`、`docs/retrieval-report-v2.md`、`docs/eval-report-v2.md`、`docs/interview-qa.md` | 分块对比、第 9 周检索消融、端到端评测与负结果、面试问答 |
+| 单元测试 | `tests/` + `pyproject.toml` | 110 个用例（20 个测试文件），覆盖配置、异常、重试、RAG、judge、BM25、RRF、rerank、budget 等 |
 | 命令行入口 | `main.py` | `argparse`：可选问题（默认「用一句话解释什么是大语言模型。」）+ `--system`；成功 0、失败 1、参数错误 2 |
 | Windows 启动脚本 | `run.bat` | 切 UTF-8、用 `.venv` 解释器运行 `main.py %*`、结束 `pause` |
 | 阶段 1 遗留示例 | `hello_llm.py` | 硬编码问题、只读进程环境变量、无错误处理；保留作最小调用示例 |
 
-**明确未实现**：把检索结果拼进 prompt 生成「带引用的回答」、无答案拒答、rerank / 混合检索、50 条正式评测集、流式输出、多轮对话、Agent 工具调用。
+**明确未实现**：FastAPI / Docker / 界面、流式输出、多轮对话、Agent 工具调用（第 10 周起）。
 
 ---
 
@@ -212,25 +219,30 @@ for chunk, score in retriever.retrieve("手冲咖啡水温多少合适？", top_
 
 `VectorStore.load()` 的路径参数带不带后缀都可以：内部用 `with_suffix(".faiss")` / `with_suffix(".pkl")` 找文件。
 
-### 3.8 检索评测（第 6 周）
+### 3.8 检索评测（第 9 周）
 
 ```powershell
-python scripts/eval_retrieval.py
+python scripts/eval_retrieval.py --retriever dense
+python scripts/eval_retrieval.py --retriever bm25
+python scripts/eval_retrieval.py --retriever hybrid
+python scripts/eval_retrieval.py --retriever hybrid_rerank
 ```
 
 - 读取 `data/index/faiss.index`（不存在会提示先跑 `build_index.py`，退出码 1）
-- 读取 `data/eval/questions.json`（也兼容 `.jsonl`）
-- 跳过 `should_abstain=true` 的样本（unanswerable + trap 共 9 条），实际参与评测 16 条
+- 读取 `eval/dataset.jsonl`；跳过 unanswerable / trap，实际参与 30 条（fact 18 + multi_hop 12）
 - 命中判定：检索块与金标字符区间**有交集**且 `doc_id` 相同（半开区间相交）
-- 输出 Recall@1 / @3 / @5、MRR、按题型分组的 Recall@5、失败样本列表
+- 输出 Recall@1 / @3 / @5、MRR、min_k（100% 召回所需的最小 k）、平均检索延迟、按题型分组和失败样本
 
 ### 3.9 评测集维护
 
 | 脚本 | 作用 |
 | --- | --- |
-| `scripts/generate_eval.py` | 用 20 条种子题（含 `anchor` 原文片段）在原文中定位，回填精确 `gold_spans`，生成 `data/eval/questions.json` |
-| `scripts/validate_eval.py` | 逐条打印 `gold_spans` 对应的切片文本，供人工核对「这段确实回答了问题」 |
-| `scripts/fix_gold_spans.py` | 对 5 条需要跨段证据的题（q021–q025）写入人工核对过的多区间 `gold_spans`，使评测集达到 25 条 |
+| `scripts/validate_dataset_v2.py` | 校验 50 条集的类型计数、`gold_answer`、`should_abstain` 和 `gold_spans` 是否越界 |
+| `scripts/analyze_failures.py` | 对 B0/B1/B2 的非 correct 样本生成 `data/experiments/failure_trace.json`，供人工归因 |
+| `scripts/retry_failed.py` | 只补跑 `error` 或缺少 judge 的记录，合并后写 `*_retry.json` |
+| `scripts/recompute_metrics.py` | 不调用 API，从已有 answers 重算指标 |
+| `scripts/score_citations.py` | 对 B2 引用逐条调 citation judge，计算 M2 |
+| `scripts/check_prompt_cases.py` | prompt 回归检查（q025/q026/q030/q034/q046/q048） |
 
 评测集中一条样本的结构：
 
@@ -240,9 +252,10 @@ python scripts/eval_retrieval.py
   "type": "fact",
   "question": "手冲咖啡一般建议用多少度的水？",
   "gold_doc": "02-手冲咖啡入门指南",
+  "gold_spans": [[424, 436]],
+  "gold_answer": "建议水温为 88–94 ℃。",
   "should_abstain": false,
-  "notes": "核心变量表格",
-  "gold_spans": [[424, 436]]
+  "notes": "核心变量表格"
 }
 ```
 
@@ -267,8 +280,18 @@ python -m pytest -q       # 精简输出
 | `tests/test_embedding.py` | 3 | 维度自检、批量顺序、401 不重试 |
 | `tests/test_vector_store.py` | 4 | 写入/长度、相似度降序、空库检索、维度不匹配 |
 | `tests/test_retrieval.py` | 2 | 区间相交判定、半开边界 |
+| `tests/test_bm25.py` | 13 | 分词、IDF、排序、自定义词典 |
+| `tests/test_hybrid.py` | 4 | RRF 融合与 top-k |
+| `tests/test_reranker.py` | 2 | recall_k/top_k 分离、包装器透传 |
+| `tests/test_fusion.py` | 5 | RRF 公式与去重 |
+| `tests/test_rag.py` | 2 | 端到端回答与 trace |
+| `tests/test_generator.py` | 10 | 引用解析、拒答判定、边界文本 |
+| `tests/test_context.py` | 7 | 预算裁剪三种策略 |
+| `tests/test_judge.py` | 8 | JSON 解析、重试、判定 schema |
+| `tests/test_metrics.py` | 9 | M1–M5 与分组统计 |
+| `tests/test_baselines.py` | 8 | B0/B1/B2 接口统一 |
 
-> 其中 4 个用例使用 pytest 的 `tmp_path`。在权限受限的沙箱里它们会因临时目录写入被拒而报 `PermissionError`（环境问题，不是代码问题）；在普通终端下 42 个全部通过。
+> 110 个用例全部离线通过（本机 `python -m pytest -q` 实测）；其中带 `tmp_path` 的用例依赖可写临时目录。
 
 ### 3.11 输出约定
 
@@ -283,7 +306,7 @@ python -m pytest -q       # 精简输出
 
 ## 4. 输入输出实例
 
-> 以下均为 2026-11-11 在本机真实运行记录；模型回答与检索分数每次会有差异。
+> 以下为 2026-12-15 前后在本机核对过的运行记录；模型回答与检索分数每次会有差异。
 
 ### 4.1 命令行问答（成功）
 
@@ -436,28 +459,31 @@ python scripts/build_index.py
 ### 4.9 检索评测
 
 ```powershell
-python scripts/eval_retrieval.py
+python scripts/eval_retrieval.py --retriever dense
 ```
 
 ```text
-开始评测，加载了 25 条样本。
+检索器: dense
+开始评测，加载了 50 条样本。
 
 === Recall@5 总览 ===
-全部参与评测数: 16 条 (已排除 unanswerable/trap)
-Recall@1: 68.8%  (11/16)
-Recall@3: 100.0%  (16/16)
-Recall@5: 100.0%  (16/16)
-MRR:      0.844
+全部参与评测数: 30 条 (已排除 unanswerable/trap)
+Recall@1: 70.0%  (21/30)
+Recall@3: 96.7%  (29/30)
+Recall@5: 100.0%  (30/30)
+MRR:      0.842
+平均检索延迟: 549.00 ms/query
+min_k（100% 召回）: 4
 
 === 按类型分组 ===
-fact         Recall@5: 100.0%  (9/9)
-multi_hop    Recall@5: 100.0%  (7/7)
+fact         Recall@5: 100.0%  (18/18)
+multi_hop    Recall@5: 100.0%  (12/12)
 
 === 失败样本 (未命中) ===
 无，全部命中！
 ```
 
-退出码：`0`。**注意**：Recall@5 为 100% 主要说明评测集太容易（见第 9.2 节），真正有区分度的是 Recall@1 与 MRR。
+退出码：`0`。**注意**：Recall@5 为 100% 主要说明评测集太容易（见第 9.3 节），真正有区分度的是 Recall@1、MRR 与 min_k。
 
 ### 4.10 检索 API
 
@@ -510,8 +536,13 @@ options:
 │   ├── logging_config.py       # setup_logging()：控制台 + logs/app.log 滚动
 │   ├── embedding.py            # EmbeddingClient：智谱 embedding-3、维度自检、重试
 │   ├── vector_store.py         # VectorStore：FAISS IndexFlatIP + L2 归一化 + 落盘
-│   ├── retrieval.py            # Retriever：query → 向量 → top-k 块
-│   ├── prompts.py              # 空占位（暂无提示词模板）
+│   ├── retrieval.py            # Retriever / BM25Retriever / HybridRetriever
+│   ├── bm25.py                 # 自实现 BM25 + jieba 分词词典
+│   ├── reranker.py             # RerankRetriever：recall_k 与 top_k 分离
+│   ├── context.py              # 上下文预算：by_score / by_budget / by_budget_with_floor
+│   ├── generator.py            # 生成、引用解析、拒答判断
+│   ├── rag.py                  # RAGPipeline：检索 → 裁剪 → 生成 → trace
+│   ├── prompts.py              # prompt v2：system、上下文、引用与 trap 规则
 │   ├── ingest.py               # ingest() / pick_loader()，注册三种分块策略
 │   ├── loaders/
 │   │   ├── base.py             # DocumentLoader 抽象基类
@@ -525,14 +556,24 @@ options:
 ├── scripts/
 │   ├── compare_chunking.py     # 分块对比实验（3 策略 × 3 size × overlap）
 │   ├── build_index.py          # 建 FAISS 索引（智谱 embedding-3，1024 维）
-│   ├── eval_retrieval.py       # Recall@1/3/5 + MRR 评测
-│   ├── generate_eval.py        # 生成 20 条种子题并回填 gold_spans
-│   ├── validate_eval.py        # 人工核对金标切片
-│   └── fix_gold_spans.py       # 补齐 5 条跨段题，使评测集达到 25 条
+│   ├── ask.py                  # 命令行 RAG 问答（top-k / budget / trace）
+│   ├── eval_retrieval.py       # R0–R3 检索评测：Recall@1/3/5、MRR、min_k、延迟
+│   ├── validate_dataset_v2.py  # 校验 50 条评测集
+│   ├── analyze_failures.py     # 生成 failure_trace.json
+│   ├── retry_failed.py         # 只补跑失败/缺 judge 的记录
+│   ├── recompute_metrics.py    # 不调 API 重算指标
+│   └── score_citations.py      # 重跑 M2 citation judge
+├── eval/                       # 第 8–9 周评测系统
+│   ├── dataset.jsonl           # 50 条正式评测集
+│   ├── run_eval.py             # B0/B1/B2 端到端评测入口
+│   ├── judge.py                # correctness judge
+│   ├── citation_judge.py       # citation support judge
+│   └── metrics.py              # M1–M5 指标计算
 ├── docs/
 │   ├── chunking-report.md      # 分块策略对比报告
-│   └── retrieval-report.md     # 检索质量评测报告（指标、瓶颈、优化方向）
-├── tests/                      # 10 个测试文件、42 个用例
+│   ├── retrieval-report-v2.md  # 第 9 周检索消融与负结果
+│   └── eval-report-v2.md       # 第 9 周端到端评测报告
+├── tests/                      # 20 个测试文件、110 个用例
 │   ├── conftest.py             # fixture：fake_llm_client / no_sleep / make_http_error / make_doc / make_config
 │   ├── test_config.py          # 2
 │   ├── test_models.py          # 9
@@ -543,12 +584,22 @@ options:
 │   ├── test_ingest.py          # 4
 │   ├── test_embedding.py       # 3
 │   ├── test_vector_store.py    # 4
-│   └── test_retrieval.py       # 2
-├── data/                       # 本地数据（除 data/eval 外都被忽略）
+│   ├── test_retrieval.py       # 2
+│   ├── test_bm25.py            # 13
+│   ├── test_hybrid.py          # 4
+│   ├── test_reranker.py        # 2
+│   ├── test_fusion.py          # 5
+│   ├── test_rag.py             # 2
+│   ├── test_generator.py       # 10
+│   ├── test_context.py         # 7
+│   ├── test_judge.py           # 8
+│   ├── test_metrics.py         # 9
+│   └── test_baselines.py       # 8
+├── data/                       # 本地数据（除 data/eval_results 外都被忽略）
 │   ├── raw/test_corpus/*.md    # 10 篇对比实验语料（被忽略）
 │   ├── index/faiss.faiss       # FAISS 索引（被忽略）
 │   ├── index/faiss.pkl         # 与索引行号对应的 Chunk 列表（pickle，被忽略）
-│   ├── eval/questions.json     # 25 条评测集（**已入库**）
+│   ├── eval_results/           # 评测结果 JSON（已入库，便于复现报告）
 │   └── processed/              # 预留输出目录（当前为空）
 └── logs/app.log                # 运行日志（被忽略）
 ```
@@ -616,10 +667,10 @@ options:
 先跑 `python scripts/build_index.py` 生成 `data/index/faiss.faiss` 与 `faiss.pkl`。索引被 `.gitignore` 忽略，新克隆的仓库必须自己建。
 
 **Recall@5 是 100%，是不是检索很完美？**
-不是。报告里已诊断：16 条可评测样本、10 篇一主题一文档、每篇仅 6–10 块，top-5 里平均 4.8 块来自金标文档，得分饱和。真正要看的指标是 Recall@1（68.8%）与 MRR（0.844）。
+不是。30 条可回答样本、10 篇一主题一文档，top-5 很容易覆盖金标，Recall@5 已饱和。真正有区分度的是 Recall@1、MRR 和 min_k：R0 为 70.0% / 0.842 / 4，R3 为 80.0% / 0.900 / 2。详见 [docs/retrieval-report-v2.md](docs/retrieval-report-v2.md)。
 
 **为什么 top-3 里会混进不相关文档？**
-单路向量召回在相近主题（咖啡 / 茶）之间会互相干扰；报告建议下一步做 rerank。
+单路向量召回在相近主题（咖啡 / 茶）之间会互相干扰；第 9 周增加了 BM25 + RRF 和 rerank。注意 rerank 只能重排候选，不能补回被 top-k 截掉的证据。
 
 **索引文件能提交到仓库吗？**
 不能，`data/index/` 被忽略。索引是由语料与模型决定的派生产物，换 embedding 模型或重新切块后必须重建。
@@ -628,17 +679,17 @@ options:
 **不要**。它是 pickle 格式，加载任意来源的 pickle 等于执行任意代码；只加载自己 `build_index.py` 生成的文件。
 
 **评测集是 25 条还是 50 条？**
-目前 25 条（第 6 周过渡版本）：fact 9、multi_hop 7、unanswerable 5、trap 4。原计划的 50 条评测集属于第 8 周。
+目前 50 条：fact 18、multi_hop 12、unanswerable 10、trap 10，位置在 `eval/dataset.jsonl`。每条有 `gold_spans`、`gold_answer`、`should_abstain`。
 
-**`pytest` 有 4 个用例报 `PermissionError`？**
-这 4 个用例（`test_ingest` 2 个、`test_loaders` 2 个）用 `tmp_path` 写临时目录；在权限受限的沙箱里会被拒，普通终端下 42 个用例全部通过。
+**`pytest` 有用例报 `PermissionError`？**
+少数用例用 `tmp_path` 写临时目录；在权限受限的沙箱里会被拒，普通终端下 110 个用例全部通过。
 
 **`core/prompts.py` 是空的？**
-是占位文件，当前没有代码引用它——第 7 周做「拼 prompt 生成带引用回答」时会用到。
+不是。现在包含 RAG 的 system prompt、引用编号规则、拒答规则和 trap 判断顺序（prompt v2）。
 
 ---
 
-## 9. 路线图与已知限制
+## 9. 路线图与评测现状
 
 ### 9.1 路线图
 
@@ -646,55 +697,61 @@ options:
 | --- | --- | --- |
 | 第 1 阶段 | 环境、跑通 API、配置校验、异常分类、重试、日志、命令行 | ✅ 已完成 |
 | 第 5 周 | 文档解析与分块（markdown / pdf + 三种策略 + 对比实验 + 报告） | ✅ 已完成 |
-| 第 6 周 | 向量化（智谱 embedding-3）+ FAISS 索引 + 检索 + 25 条评测集与 Recall/MRR 报告 | ✅ 已完成 |
+| 第 6 周 | 向量化（智谱 embedding-3）+ FAISS 索引 + 检索 + Recall/MRR 报告 | ✅ 已完成 |
 | 第 7 周 | 端到端问答 + 引用溯源 + 拒答 | ✅ 已完成 |
-| 第 8 周 | 50 条评测集 + 基线数字 | ✅ 已完成 |
-| 第 9 周 | 混合检索 + rerank 优化 | ⏳ 未开始（报告已定位 rerank 为第一优先） |
+| 第 8 周 | 50 条评测集 + B0/B1/B2 基线 + LLM-as-judge | ✅ 已完成 |
+| 第 9 周 | BM25 + RRF + rerank 消融、prompt v2、预算实验、报告 v2 | ✅ 已完成 |
+| 第 10 周 | FastAPI / Streamlit / Docker / 交付文档 | ⏳ 未开始 |
 | 第 11 周 | 手搓 agent loop + 工具调用 | ⏳ 未开始 |
 | 第 12 周 | workflow vs agent 对照实验 | ⏳ 未开始 |
 | 第 13 周 | 全链路 trace 与失败分析 | ⏳ 未开始 |
 
-### 9.2 评测现状（第 8 周，metrics v1）
+### 9.2 评测现状（第 9 周终版，temperature=0.0）
 
 | 项 | B0 纯模型 | B1 朴素 RAG | B2 完整系统 |
 |---|---:|---:|---:|
-| 成功率 | 70.0%（28/40） | 80.0%（32/40） | **85.0%（34/40）** |
-| 拒答召回 M3 | 0.0% | 50.0% | **100%** |
-| 误拒率 M4 | 2.5% | 0.0% | 12.5% |
+| 成功率 | 65.0%（26/40） | 87.5%（35/40） | **90.0%（36/40）** |
+| 拒答正确率 M3 | 0.0% | 80.0% | **90.0%** |
+| 误拒率 M4 | 0.0% | 0.0% | 0.0% |
 | Recall@5 | — | 100% | 100% |
 | MRR | — | 0.84375 | 0.84375 |
-| 引用准确率 M2 | — | — | 91.3%（84/92） |
-| avg prompt token | 49.84 | 567.28 | 1421.68 |
-| avg latency | 2287 ms | 1141 ms | 1070 ms |
+| 引用准确率 M2 | — | — | null（本轮终版未重跑；上一轮 91.3%，84/92 仅作参考） |
+| avg prompt token | 49.84 | 567.28 | 1668.68 |
+| avg completion token | 201.24 | 92.58 | 83.38 |
+| avg latency | 1532.16 ms | 733.98 ms | 810.54 ms |
+| citation_count | 0 | 0 | 102 |
 
 数据集：eval/dataset.jsonl（50 条：fact 18 / multi_hop 12 / unanswerable 10 / trap 10）。
-指标定义见 [docs/metrics.md](docs/metrics.md)，完整分析见 [docs/eval-report.md](docs/eval-report.md)。
+指标定义见 [docs/metrics.md](docs/metrics.md)，完整分析见 [docs/eval-report-v2.md](docs/eval-report-v2.md)。
 
-**已知饱和**：Recall@5 = 100%，该指标在当前语料上已无区分度；
-瓶颈在排序（MRR 0.84）与生成侧（trap 纠正、跨块综合）。
+B2 相对 B1 只多对了 1 条 fact（+2.5pt），**不能宣称 B2 显著优于 B1**；50 条样本的方向性结论为主。
 
-### 9.3 已知限制
+### 9.3 检索策略与消融
 
-- **只有检索，没有回答**：top-k 块不会拼进 prompt 生成答案，`core/prompts.py` 仍是空占位
-- **没有引用与拒答**：`section` 只在块内保留，未进入回答；9 条拒答样本未参与任何评测
-- **评测集饱和**：R@5=100% 但样本仅 16 条，无统计显著性
-- **单一 embedding 模型**：只用了智谱 `embedding-3`，未做横向对比
-- **没有 rerank / 混合检索**：R@1 与 R@5 的差距直接指向排序问题
-- **PDF 页码未打通**：`PDFLoader` 写入的 `<<<PAGE n>>>` 与页偏移没有任何分块策略解析，`Chunk.page` 始终为空
-- **分块报告正文与最新矩阵不一致**：报告的数据矩阵已更新为合并后的结果，但第 4/5 节叙述仍引用旧数字（106 块、22.6%、0.09 标题）
-- **建索引成本与耗时和报告不符**：报告写 2.3 秒 / 0.0012 元，实测 1.6 秒 / 0.0060 元（11,900 tokens）——报告的成本数字偏小
-- **索引用 pickle 序列化**：`VectorStore.load()` 只能加载可信来源
-- **索引与语料不入库**：`data/raw`、`data/index` 被忽略，新克隆仓库无法直接复现检索评测
-- **评测集规模靠脚本补齐**：`generate_eval.py` 只生成 20 条，另有 5 条由 `fix_gold_spans.py` 手工写死区间
-- **测试与脚本耦合**：`tests/test_retrieval.py` 直接 `from scripts.eval_retrieval import check_hit`
-- **4 个测试依赖 tmp_path**：权限受限环境下会 PermissionError
-- **日志记录提问原文**：敏感问题会落在 `logs/app.log`（本地、不入库）
-- **错误信息不够干净**：配置校验暴露 pydantic 原文，且会带出 DeepSeek key 前 3 个字符
-- **`EmbeddingError` 不属于 `AppError` 体系**，两套异常风格并存
-- **单文件摄入**：只有 `ingest(单文件)`，没有目录批量入口
-- **`.txt` 未支持**：`DocumentType.TEXT` 已定义但无 loader
-- **无流式、无多轮、无 token 计费统计**
-- **`hello_llm.py` 与 `main.py` 功能重叠**，仅作历史示例保留
+| 组 | 检索策略 | R@1 | R@3 | R@5 | MRR | min_k | 平均检索延迟 | 其中 rerank |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| R0 | dense | 70.0% | 96.7% | 100% | 0.842 | 4 | 549 ms | — |
+| R1 | BM25 | 53.3% | 70.0% | 73.3% | 0.619 | 不可达（8 条未命中） | 0.21 ms | — |
+| R2 | dense + BM25 + RRF | 66.7% | 86.7% | 96.7% | 0.784 | 不可达（q037 未命中） | 592 ms | — |
+| R3 | R2 + rerank | 80.0% | 100% | 100% | 0.900 | 2 | 1268 ms | 641 ms |
+
+结论：
+
+- rerank 把 q037 从 top5 外捞回，R3 的 R@3/R@5 达到 100%，MRR 0.900；min_k 从 R0 的 4 降到 2。
+- hybrid 本身没有超过 dense（R@5 96.7% vs 100%），这是负结果；R3 的提升来自精排，不是混合召回本身。
+- 检索层的 R3 不等于生成层的最终方案：在 B2 上固定 top3 + rerank 后成功率为 85.0%，低于 B2 的 90.0%，因此终版保留 B2 top8 / 8000 tokens；详细负结果见 `docs/eval-report-v2.md` 第 7、8 节。
+
+### 9.4 已知限制
+
+- **样本小**：50 条样本、40 条可回答；5pt 大约只是 2 条题，不能做统计显著性结论。
+- **同一批样本上调参**：R0–R3 和最终配置都在同一批 30 条可回答样本上比较；RRF `k=60`、`recall_k=20`、`top_k=5` 没有做多档系统搜索，存在过拟合风险。
+- **单次温度结果**：终版是 `temperature=0.0` 单次；默认温度下曾出现 B2 95% / 87.5% 的波动，不能挑最高值。
+- **judge 不是人工真值**：judge 固定 `deepseek-chat`，人工抽检只有 10 条；M2 在终版未重跑，`citation_precision=null`，旧 91.3%（84/92）仅作参考。
+- **M5 口径**：Recall@5 是原始检索 top5，不是 rerank 后的 top3；`abstained` 规则偏保守，q028 实质拒答但 M3 未识别。
+- **prompt 风险**：q021 曾在默认温度下被“纠错规则”误伤；prompt v2 的规则不是对所有查询都安全。
+- **rerank 成本**：只试了一个智谱 rerank 模型；R3 平均检索延迟 1268 ms，其中 rerank 641 ms；B2R 的延迟没有比 B2 更低。
+- **语料与索引**：10 篇一主题一文档，`data/raw`、`data/index` 不入库，新克隆仓库需要重建；`faiss.pkl` 只能加载可信来源。
+- **其他**：PDF 页码未打通；`EmbeddingError` 未并入 `AppError`；无流式、无多轮、无 Agent；日志会记录提问原文。
 
 ---
 
@@ -708,6 +765,13 @@ options:
 - **评测用「字符区间」金标**：不绑定 `chunk_id`，换分块策略仍可复用评测集；命中判定为半开区间相交。
 - **关闭 SDK 重试**：只保留项目层的一套退避策略，避免两层重试把一次失败放大成 9 次请求。
 - **代理指标 + 诚实声明**：分块阶段用截断率等启发式指标，检索阶段用 Recall/MRR，但两份报告都明确写出「指标饱和 / 不能外推」的局限。
+- **RRF 而不是分数加权**：BM25 分数无界、余弦在 [-1,1]，量纲不可比；RRF 只用排名，避免先做归一化。
+- **自实现 BM25**：需要中文分词和自定义词典，直接控制 `jieba` 词边界，便于解释和测试；代价是要自己维护停用词和 `k1/b`。
+- **rerank 用包装器**：`recall_k` 与 `top_k` 分离，不把 rerank 塞进 Retriever 内部；能单独测“精排收益”。
+- **prompt v2**：第 8 周 6 条 B2 失败中 5 条在生成层，因此先改“trap 判断顺序 / 禁止先答后拒”，而不是继续换检索器；代价是 prompt token 增加、存在纠错误伤风险。
+- **温度固定 0.0**：同一批 50 条在默认温度下出现明显波动；终版统一温度保证 B0/B1/B2 比较更公平，但单次结果仍不是置信区间。
+- **judge 固定模型**：judge 是测量工具，不是待优化对象；固定 `deepseek-chat` + JSON prompt + 重试，减少评分口径漂移。
+- **详细决策记录**：见 [DECISIONS.md](DECISIONS.md)。
 
 ---
 
@@ -717,4 +781,4 @@ options:
 
 ---
 
-**文档说明**：本 README 只描述仓库中**已存在**的代码；命令与输出于 2026-11-11 在本机实际核对（`build_index` 重建 81 块索引、`eval_retrieval` 得 R@1 68.8% / R@5 100% / MRR 0.844、`pytest` 42 个用例通过）。分块矩阵与 `docs/chunking-report.md` 的表格有 1–2 块的差异，原因是报告生成后合并逻辑又调整过，以脚本重跑结果为准。
+**文档说明**：本 README 只描述仓库中**已存在**的代码；命令与输出于 2026-12-15 前后在本机核对（`pytest` 110 个用例通过、`mypy .` 65 个文件零错误、`eval_retrieval` 的 R0–R3 结果见 `docs/retrieval-report-v2.md`）。早期第 6 周的分块矩阵以 `docs/chunking-report.md` 和脚本重跑为准。
