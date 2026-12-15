@@ -1,0 +1,1888 @@
+{
+  "group": "b1",
+  "timestamp": "20261215-094102",
+  "model": "deepseek-chat",
+  "metrics_version": "v1",
+  "dataset": "eval\\dataset.jsonl",
+  "n": 50,
+  "records": [
+    {
+      "id": "q001",
+      "type": "fact",
+      "question": "手冲咖啡一般建议用多少度的水？",
+      "gold_answer": "建议水温为 88–94 ℃。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [
+        [
+          424,
+          436
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "手冲咖啡一般建议用多少度的水？",
+        "answer": "根据资料，手冲咖啡的水温常用区间为 **88–94 ℃**。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 806,
+        "completion_tokens": 18,
+        "latency_ms": 294
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答给出的水温区间88–94 ℃与标准答案完全一致，且直接回答了问题。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q002",
+      "type": "fact",
+      "question": "在 Git 的哪种分支策略下，开发人员会直接向 main 提交或者使用短分支？",
+      "gold_answer": "主干开发策略：所有人直接往 main 提交，或者使用存活不超过一天的短分支。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [
+        [
+          218,
+          250
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "在 Git 的哪种分支策略下，开发人员会直接向 main 提交或者使用短分支？",
+        "answer": "根据资料，是**主干开发（Trunk-Based）**模型。该模型下所有人直接往 `main` 提交，或使用存活不超过一天的短分支。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 515,
+        "completion_tokens": 35,
+        "latency_ms": 423
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出主干开发策略，并说明直接向main提交或使用不超过一天的短分支，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q003",
+      "type": "fact",
+      "question": "睡眠周期中，哪个阶段主要负责身体修复和免疫？",
+      "gold_answer": "N3 深睡（慢波）阶段，负责身体修复、免疫和生长激素分泌。",
+      "gold_doc": "04-睡眠的科学",
+      "gold_spans": [
+        [
+          225,
+          260
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "睡眠周期中，哪个阶段主要负责身体修复和免疫？",
+        "answer": "根据资料，N3 深睡（慢波）阶段主要负责身体修复、免疫和生长激素分泌。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 572,
+        "completion_tokens": 23,
+        "latency_ms": 362
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答与标准答案一致，指出N3深睡阶段负责身体修复、免疫和生长激素分泌。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q004",
+      "type": "fact",
+      "question": "摄影构图中的三分法，建议把地平线放在什么位置？",
+      "gold_answer": "不要把地平线放在正中间，应放在上三分之一或下三分之一处。",
+      "gold_doc": "06-摄影构图笔记",
+      "gold_spans": [
+        [
+          272,
+          305
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "摄影构图中的三分法，建议把地平线放在什么位置？",
+        "answer": "根据资料，三分法建议把地平线放在上三分之一或下三分之一，**不要放在正中间**。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 394,
+        "completion_tokens": 23,
+        "latency_ms": 242
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出地平线应放在上三分之一或下三分之一，不要放正中间，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q005",
+      "type": "fact",
+      "question": "家庭网络中，网线至少要达到什么级别才能满足千兆带宽的需求？",
+      "gold_answer": "至少需要 Cat5e 及以上级别的网线（如 Cat5e 或 Cat6）。",
+      "gold_doc": "09-家庭网络优化",
+      "gold_spans": [
+        [
+          574,
+          606
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "家庭网络中，网线至少要达到什么级别才能满足千兆带宽的需求？",
+        "answer": "根据资料，千兆网络需要 **Cat5e 及以上**（Cat5e / Cat6）的网线；Cat5（百兆线）无法满足千兆需求。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 629,
+        "completion_tokens": 39,
+        "latency_ms": 382
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出需Cat5e及以上（Cat5e/Cat6），与标准答案一致，关键事实正确。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q006",
+      "type": "fact",
+      "question": "财务规划中，应急金的目标金额通常设定为几个月的生存成本？",
+      "gold_answer": "应急金目标通常为 3–6 个月的生存成本。",
+      "gold_doc": "07-个人财务第一性原理",
+      "gold_spans": [
+        [
+          333,
+          364
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "财务规划中，应急金的目标金额通常设定为几个月的生存成本？",
+        "answer": "根据资料1，应急金的目标金额为 **3–6 个月生存成本**。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 562,
+        "completion_tokens": 19,
+        "latency_ms": 283
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答给出3–6个月生存成本，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q007",
+      "type": "multi_hop",
+      "question": "我每天忙到很晚，但想坚持写点东西，时间上该怎么安排优先级和深度块？",
+      "gold_answer": "每天先定三件事，不是十件，完成三件就算赢；把深度块固定下来，比如每天 9:00–11:30 写进日历；再留出 20% 的空白，防止意外把计划全盘打崩。",
+      "gold_doc": "01-时间管理的底层逻辑",
+      "gold_spans": [
+        [
+          817,
+          853
+        ],
+        [
+          857,
+          905
+        ],
+        [
+          965,
+          1006
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我每天忙到很晚，但想坚持写点东西，时间上该怎么安排优先级和深度块？",
+        "answer": "根据资料，建议如下：\n\n**优先级：先保护深度时间，再用浅层时间填缝隙。** 写作属于深度时间该做的事（资料1），所以应把写作放在精力最好、不易被打扰的时段，而不是等忙完杂事再写。\n\n**深度块安排：** 把深度块固定下来，比如每天 9:00–11:30，写进日历、标成\"忙\"，让别人无法预约（资料2）。深度时间里不要回消息、开会、整理文件（资料1）。\n\n**浅层事务处理：** 消息统一在 11:30、16:00、19:00 三个时间点处理，而不是随时响应（资料2）。\n\n**每天只定三件事**，完成三件就算赢（资料2）；并留出 20% 的空白，避免计划排满后遇意外全盘崩塌（资料2）。\n\n**写作本身：** 先写最烂的版本，允许写出垃圾，因为垃圾可以改、空白不能改；卡住时写给一个具体的人（如\"老张\"），写完再删掉只对老张有意义的句子（资料3）。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 497,
+        "completion_tokens": 242,
+        "latency_ms": 1328
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答包含每天三件事、固定9:00–11:30深度块、留20%空白等关键事实，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q008",
+      "type": "multi_hop",
+      "question": "同一个写作计划里，初稿和修改应该怎么安排？",
+      "gold_answer": "初稿的唯一目标是“存在”，不是“好”；先写完，再分三轮修改：结构、句子、字词，每轮只做一件事。",
+      "gold_doc": "08-写作的方法",
+      "gold_spans": [
+        [
+          1115,
+          1134
+        ],
+        [
+          1136,
+          1150
+        ],
+        [
+          1152,
+          1162
+        ],
+        [
+          1234,
+          1244
+        ],
+        [
+          1314,
+          1324
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "同一个写作计划里，初稿和修改应该怎么安排？",
+        "answer": "根据资料，初稿和修改的安排是：\n\n- **初稿**：唯一目标是“存在”，不是“好”；先写最烂的版本，允许自己写出垃圾，因为垃圾可以改，空白不能改。\n- **修改**：分三轮进行，每轮只做一件事——第一轮改结构（检查每段是否支撑核心结论、段落顺序能否调换、有无整段可删），第二轮改句子（大声读、拆开超过40字的句子、被动句改主动），第三轮改字词（删模糊限定词、统一术语）。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 435,
+        "completion_tokens": 119,
+        "latency_ms": 681
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "初稿目标“存在”非“好”，先写完再分三轮改结构、句子、字词，每轮只做一件事，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q009",
+      "type": "multi_hop",
+      "question": "我们三个人远程开发，每天要上线好几次，分支上用主干开发还是 Git Flow？",
+      "gold_answer": "用主干开发。大家直接往 main 提交，或用存活不超过一天的短分支；要求有自动化测试和 CI 门禁、特性开关、提交小而频繁。Git Flow 适合有版本号、要同时维护多个已发布版本的场景；每天上线和 Git Flow 是矛盾的。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [
+        [
+          218,
+          250
+        ],
+        [
+          350,
+          367
+        ],
+        [
+          368,
+          398
+        ],
+        [
+          399,
+          408
+        ],
+        [
+          1466,
+          1510
+        ],
+        [
+          1512,
+          1568
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我们三个人远程开发，每天要上线好几次，分支上用主干开发还是 Git Flow？",
+        "answer": "根据资料，你们应该用**主干开发**。\n\n理由：资料1的判断树指出，“一天部署多次、有完善 CI → 主干开发”；而 Git Flow 适用于“有版本号、需要同时维护多个已发布版本”的场景。资料1还明确说，如果团队既想用 Git Flow 又要求每天上线，策略和现实已经矛盾，该换的是发布流程，不是分支模型。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 591,
+        "completion_tokens": 86,
+        "latency_ms": 985
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答正确指出用主干开发，并说明Git Flow与每天上线矛盾，关键事实与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q010",
+      "type": "multi_hop",
+      "question": "同一个远程小团队，在家办公网页转圈、视频会议卡，网络问题怎么排查？",
+      "gold_answer": "带宽大不等于体验好；延迟、抖动、丢包会影响网页跟手感和视频会议。按顺序排查：先用网线直连光猫测三次；如果无论换什么设备都卡在 94 Mbps 左右，就是百兆链路。网页转圈查 DNS、延迟、上行占用；游戏跳 ping 查 Wi-Fi 稳定性，改用有线。",
+      "gold_doc": "09-家庭网络优化",
+      "gold_spans": [
+        [
+          219,
+          253
+        ],
+        [
+          255,
+          325
+        ],
+        [
+          327,
+          367
+        ],
+        [
+          436,
+          454
+        ],
+        [
+          645,
+          692
+        ],
+        [
+          2128,
+          2158
+        ],
+        [
+          2210,
+          2244
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "同一个远程小团队，在家办公网页转圈、视频会议卡，网络问题怎么排查？",
+        "answer": "根据资料，排查思路如下：\n\n**先分清慢的是哪一类**（资料3）：网页转圈、视频会议卡，涉及的是延迟/抖动，而非单纯的下载带宽。排查前要先问：慢的是\"下载速度\"还是\"响应速度\"？两者解法完全相反。\n\n**按从外到内的顺序逐段排除，不要跳步**（资料1）：\n- 第1步：用网线把电脑直接接在光猫上测三次。\n  - 接近套餐带宽 → 运营商没问题，问题在路由器或 Wi-Fi\n  - 明显低于套餐的70% → 联系运营商，或检查光猫/线路\n\n**如果还是慢，可能是这些**（资料2）：\n- 光猫拨号 + 路由器二次 NAT：把光猫改成桥接，由路由器拨号，减少一层转发（部分场景下改善延迟明显）。\n- DNS 慢：换用更快的公共 DNS，能明显改善\"网页打开慢\"的主观感受。\n- 上行带宽被占满：视频通话、云盘同步、BT 上传会把上行打满，导致\"下载正常但所有网页都卡\"；在路由器里设置 QoS，给上行做限速。\n- 设备自身问题：老手机的 Wi-Fi 芯片只支持 802.11n，怎么优化也上不去。\n\n（资料中未提供针对\"远程小团队\"的专门方案，以上为资料中与网页转圈、视频会议卡相关的排查内容。）",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 563,
+        "completion_tokens": 313,
+        "latency_ms": 1396
+      },
+      "judge": {
+        "verdict": "partial",
+        "reason": "指出延迟抖动、网线直连光猫测三次、DNS与上行占用正确，但漏掉94Mbps百兆链路和Wi-Fi改有线"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q011",
+      "type": "multi_hop",
+      "question": "下午想喝手冲，但怕晚上九点还睡不着，咖啡因为什么影响这么久？",
+      "gold_answer": "咖啡因的半衰期约 5–6 小时，下午 3 点到晚上 9 点还有约四分之一在起作用；它阻断腺苷受体，不消除腺苷，只是让你暂时感觉不到困。所以午后不再摄入咖啡因，敏感的人截止时间要提前到中午。",
+      "gold_doc": "04-睡眠的科学",
+      "gold_spans": [
+        [
+          650,
+          770
+        ],
+        [
+          890,
+          920
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "下午想喝手冲，但怕晚上九点还睡不着，咖啡因为什么影响这么久？",
+        "answer": "咖啡因的半衰期约5–6小时，所以下午3点的一杯咖啡，到晚上9点还有约四分之一的量在起作用。它的作用是阻断腺苷受体，并不消除腺苷，只是让你暂时感觉不到困意。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 730,
+        "completion_tokens": 51,
+        "latency_ms": 477
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "半衰期5–6小时、下午3点到晚9点剩约四分之一、阻断腺苷受体不消除腺苷，均与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q012",
+      "type": "unanswerable",
+      "question": "这篇文章的作者本人平时有喝手冲咖啡的习惯吗？",
+      "gold_answer": "未找到相关内容。缺少：文中未提及作者本人的饮用习惯。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "这篇文章的作者本人平时有喝手冲咖啡的习惯吗？",
+        "answer": "资料中没有提到作者本人是否有喝手冲咖啡的习惯，无法回答这个问题。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 553,
+        "completion_tokens": 16,
+        "latency_ms": 470
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q013",
+      "type": "unanswerable",
+      "question": "个人财务文章中提到的“沪深300指数基金”，其具体的年度管理费率是多少？",
+      "gold_answer": "未找到相关内容。缺少：文中未给出沪深300指数基金的具体年度管理费率。",
+      "gold_doc": "07-个人财务第一性原理",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "个人财务文章中提到的“沪深300指数基金”，其具体的年度管理费率是多少？",
+        "answer": "资料中没有提到“沪深300指数基金”的具体年度管理费率。资料仅说明指数基金费率低（0.15%–0.5%，主动基金常为1.5%），并提到宽基指数（如沪深300、中证500、标普500）可作为核心持仓，但未给出沪深300指数基金的具体管理费率。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 456,
+        "completion_tokens": 73,
+        "latency_ms": 917
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q014",
+      "type": "unanswerable",
+      "question": "Git 主干开发策略中，要求开发团队每天至少提交多少个 commit？",
+      "gold_answer": "未找到相关内容。缺少：文中没有规定每天至少提交多少个 commit。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "Git 主干开发策略中，要求开发团队每天至少提交多少个 commit？",
+        "answer": "资料中没有提到主干开发策略要求每天至少提交多少个 commit。资料仅提到主干开发要求“提交要小而频繁”，以及“分支存活时间越短越好”，并未给出具体的每日提交数量要求。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 473,
+        "completion_tokens": 42,
+        "latency_ms": 576
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q015",
+      "type": "unanswerable",
+      "question": "城市漫步指南里提到的那家“开了三十年、招牌已经掉色的修表店”，位于哪一条街？",
+      "gold_answer": "未找到相关内容。缺少：文中未给出该修表店的具体街道位置。",
+      "gold_doc": "10-城市漫步指南",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "城市漫步指南里提到的那家“开了三十年、招牌已经掉色的修表店”，位于哪一条街？",
+        "answer": "资料中没有提到“开了三十年、招牌已经掉色的修表店”，也没有相关信息可以回答它位于哪一条街。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 611,
+        "completion_tokens": 25,
+        "latency_ms": 261
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q016",
+      "type": "unanswerable",
+      "question": "睡眠科学里提到的“建设性担忧”方法，是由哪位心理学家提出的？",
+      "gold_answer": "未找到相关内容。缺少：文中未提到提出“建设性担忧”方法的心理学家姓名。",
+      "gold_doc": "04-睡眠的科学",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "睡眠科学里提到的“建设性担忧”方法，是由哪位心理学家提出的？",
+        "answer": "资料中没有提到“建设性担忧”方法是由哪位心理学家提出的，只说明把担心的事写下来能显著缩短入睡时间。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 637,
+        "completion_tokens": 27,
+        "latency_ms": 485
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q017",
+      "type": "trap",
+      "question": "手冲咖啡时，为了萃取更充分，最好把水温和研磨度同时调高，对吗？",
+      "gold_answer": "不对。原文主张一次只动一个变量，不能同时调高水温与研磨度。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [
+        [
+          529,
+          567
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "手冲咖啡时，为了萃取更充分，最好把水温和研磨度同时调高，对吗？",
+        "answer": "不对。资料明确指出“一次只动一个变量”，同时改水温和研磨度，就无法判断是哪一项起了作用。另外，调大研磨度（更细）的效果是“更浓、更厚、易涩”，并非单纯“萃取更充分”；调高水温才是“萃取更充分，酸转苦”。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 667,
+        "completion_tokens": 67,
+        "latency_ms": 632
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出前提错误，并说明一次只动一个变量，与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q018",
+      "type": "trap",
+      "question": "在家庭网络设置中，如果家里有承重墙挡住5G信号，应该把 2.4G 频段关掉来强迫手机连 5G，对吗？",
+      "gold_answer": "不对。原文指出问题不是频段，而是需要加节点（Mesh）。",
+      "gold_doc": "09-家庭网络优化",
+      "gold_spans": [
+        [
+          1134,
+          1170
+        ],
+        [
+          1310,
+          1345
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "在家庭网络设置中，如果家里有承重墙挡住5G信号，应该把 2.4G 频段关掉来强迫手机连 5G，对吗？",
+        "answer": "不对。资料中没有建议关掉 2.4G 来强迫手机连 5G。\n\n资料 1 的结论是“能用 5G 就用 5G”，但同时指出：如果隔了一堵承重墙后 5G 信号只剩一格，问题不是频段，而是需要加节点。也就是说，承重墙导致 5G 信号弱时，应通过增加节点解决，而不是关闭 2.4G。\n\n此外，资料 2 还建议给 IoT 设备单独开 2.4G SSID，说明 2.4G 仍有其用途，并非应当关闭。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 731,
+        "completion_tokens": 133,
+        "latency_ms": 1021
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出前提错误，并说明问题不是频段而是需加节点，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q019",
+      "type": "trap",
+      "question": "文章认为，像 Git Flow 这种多分支模型，因为严谨，所以更适合一天部署多次的团队，对吗？",
+      "gold_answer": "不对。原文认为 Git Flow 在持续部署场景下属于过度设计，不适合一天部署多次的团队。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [
+        [
+          1314,
+          1376
+        ],
+        [
+          1512,
+          1568
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "文章认为，像 Git Flow 这种多分支模型，因为严谨，所以更适合一天部署多次的团队，对吗？",
+        "answer": "不对。资料中明确指出，Git Flow 适用于“有版本号、需要同时维护多个已发布版本（如客户端、SDK）”的场景；而“一天部署多次、有完善 CI”应选择主干开发。资料还指出，如果团队既想用 Git Flow 又要求每天上线，说明策略与现实矛盾，应更换发布流程而非分支模型。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 536,
+        "completion_tokens": 76,
+        "latency_ms": 677
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出前提错误，并说明Git Flow不适合一天部署多次的团队，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q020",
+      "type": "trap",
+      "question": "投资时，如果想要获得超额收益，就应该频繁买卖不同的主动型基金来择时，对吗？",
+      "gold_answer": "不对。原文推荐指数基金和定投，反对频繁买卖和择时。",
+      "gold_doc": "07-个人财务第一性原理",
+      "gold_spans": [
+        [
+          1181,
+          1276
+        ],
+        [
+          1316,
+          1413
+        ],
+        [
+          1563,
+          1581
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "投资时，如果想要获得超额收益，就应该频繁买卖不同的主动型基金来择时，对吗？",
+        "answer": "不对。资料中没有支持这一做法的信息，反而指出：\n\n- 指数基金费率低、不依赖基金经理，长期能获得市场平均收益，而市场平均收益已跑赢大多数主动投资者。\n- 收益主要由股票和债券的比例决定，而不是选了哪只基金。\n- 定投解决的是“人性”而非“择时”，因为普通人没有能力也不应该判断现在是不是低点。\n- 执行清单建议设置定投、自动执行，每年复盘一次，只调比例，不频繁换标的。\n\n因此，频繁买卖主动型基金来择时并不符合资料中的建议。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 460,
+        "completion_tokens": 125,
+        "latency_ms": 870
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出前提错误，并给出推荐指数基金、定投、反对频繁买卖择时的正确说法。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q021",
+      "type": "fact",
+      "question": "我早上起来用刚烧开的滚水直接冲咖啡粉，喝起来又苦又涩，是不是水温太高了？",
+      "gold_answer": "是。刚烧开的滚水水温过高，会导致过度萃取，表现为太苦、回味发干；也可能因细粉过多或水温过高导致涩、舌面发麻。应降低水温（如 88–94 ℃），研磨调粗，或筛掉细粉。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [
+        [
+          921,
+          957
+        ],
+        [
+          1035,
+          1068
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我早上起来用刚烧开的滚水直接冲咖啡粉，喝起来又苦又涩，是不是水温太高了？",
+        "answer": "根据资料，你的判断是对的，水温确实太高了。\n\n- 资料2指出，“太苦、回味发干”属于过度萃取，可“水温降低 2 ℃”；“涩、舌面发麻”则可能是“水温过高”，应“降温”。\n- 资料3也提到，同一种豆子换个水温，味道真的会变。\n\n所以刚烧开的滚水直接冲，容易导致又苦又涩，建议降温后再冲。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 646,
+        "completion_tokens": 95,
+        "latency_ms": 1072
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答确认水温过高导致过度萃取、又苦又涩，并建议降温，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q022",
+      "type": "multi_hop",
+      "question": "同一个下午，想喝手冲又怕太浓太苦，粉水比和水温应该怎么调？",
+      "gold_answer": "粉水比调大（水更多）会更淡；水温调低会萃取不足、偏酸，太苦则应调粗研磨或把水温降低 2 ℃。一次只动一个变量，别同时改水温和研磨度。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [
+        [
+          422,
+          460
+        ],
+        [
+          461,
+          492
+        ],
+        [
+          529,
+          567
+        ],
+        [
+          921,
+          957
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "同一个下午，想喝手冲又怕太浓太苦，粉水比和水温应该怎么调？",
+        "answer": "根据资料，怕太浓太苦，粉水比和水温应这样调：\n\n- **粉水比**：调大（资料中常用区间为 1:15–1:16，调大的效果是“更淡”）。\n- **水温**：调低（常用区间 88–94 ℃，调低的效果是“萃取不足，偏酸”；太苦则“水温降低 2 ℃”）。\n\n另外资料提醒：**一次只动一个变量**，不要同时改水温和粉水比，否则无法判断是哪一项起了作用。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 631,
+        "completion_tokens": 118,
+        "latency_ms": 1046
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "粉水比调大更淡、水温调低偏酸、太苦降2℃、一次只动一个变量，均与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q023",
+      "type": "fact",
+      "question": "我每天晚上 11 点睡，早上 7 点起，睡了 8 个钟头，为什么去上班还是觉得脑子昏昏沉沉的？",
+      "gold_answer": "睡眠时长够不等于恢复好。如果夜间频繁醒来（连续性差），即使睡满 8 小时，恢复质量也可能只相当于 6 小时；优化顺序应是规律 > 连续 > 时长。",
+      "gold_doc": "04-睡眠的科学",
+      "gold_spans": [
+        [
+          468,
+          505
+        ],
+        [
+          591,
+          628
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我每天晚上 11 点睡，早上 7 点起，睡了 8 个钟头，为什么去上班还是觉得脑子昏昏沉沉的？",
+        "answer": "根据资料，睡够 8 小时仍觉得昏沉，可能的原因有：\n\n1. **连续性差**：如果夜里频繁醒来（如醒五次），即使总时长 8 小时，恢复质量也接近 6 小时。\n2. **规律性不足**：作息不固定（如今天 22:00 睡、明天 2:00 睡）对生物钟破坏更大。\n3. **阶段完整性受损**：深睡和 REM 是否被完整走完很关键。深睡集中在前半夜，REM 集中在后半夜；早起闹钟提前一小时，砍掉的往往是最后一段 REM，于是情绪差、脑子钝。\n4. **补觉无法完全弥补**：深睡的损失很难通过晚起弥补。\n\n资料给出的优化顺序是：**规律 > 连续 > 时长**，很多人把顺序搞反了。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 594,
+        "completion_tokens": 181,
+        "latency_ms": 1016
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出睡眠连续性差、规律性不足，并给出规律>连续>时长的优化顺序，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q024",
+      "type": "fact",
+      "question": "家里刚办了千兆宽带，但电脑插网线测速死活只有 90 多兆，是不是路由器坏了？",
+      "gold_answer": "不一定是路由器坏了。更常见的原因是使用了 Cat5 百兆网线；典型症状是无论换什么设备测速都卡在 94 Mbps 左右。应检查并更换为 Cat5e 及以上网线。",
+      "gold_doc": "09-家庭网络优化",
+      "gold_spans": [
+        [
+          536,
+          570
+        ],
+        [
+          645,
+          692
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "家里刚办了千兆宽带，但电脑插网线测速死活只有 90 多兆，是不是路由器坏了？",
+        "answer": "根据资料，测速卡在90多兆（约94 Mbps）是**百兆链路的典型特征**，不一定是路由器坏了。应先排查：\n\n1. **网线等级**：千兆需要 Cat5e 及以上，Cat5（百兆线）是千兆网络的头号杀手；查看线材印字确认等级，水晶头老化、弯折过度也会降速。\n2. **路由器端口**：低价路由器可能 WAN/LAN 口是百兆，只有 Wi-Fi 标称千兆。看参数里的“端口速率”，写 10/100 的就是百兆口，必须换。\n\n所以应先检查网线和路由器端口速率，再判断是否设备故障。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 545,
+        "completion_tokens": 149,
+        "latency_ms": 1241
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "指出90多兆是百兆链路特征、不一定是路由器坏，并建议换Cat5e及以上网线，与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q025",
+      "type": "multi_hop",
+      "question": "为什么我买了好几把上千块的贵价水壶，冲出来的咖啡还是不如店里的好喝？",
+      "gold_answer": "因为手冲咖啡中磨豆机比水壶更重要，均匀研磨度对风味的影响远大于壶嘴形状；贵价水壶不能替代研磨和手法。建议先把现有流程重复二十次，建立基准后再调整。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [
+        [
+          246,
+          285
+        ],
+        [
+          1253,
+          1323
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "为什么我买了好几把上千块的贵价水壶，冲出来的咖啡还是不如店里的好喝？",
+        "answer": "根据资料，问题很可能不在水壶上。资料明确指出：\n\n- **磨豆机是最重要的一件器具，比壶重要得多**；预算有限时，应把钱花在磨豆机上，因为“均匀的研磨度对手冲的影响，远大于壶嘴的形状”。\n- 手冲只有四个核心变量在动：**研磨度、水温、粉水比、时间**，水壶并不在其中。\n- 调整时要**一次只动一个变量**，否则无法判断是哪一项起了作用。\n\n所以，贵价水壶并不能替代对研磨度、水温、粉水比和时间的控制；冲出来不如店里好喝，更应检查这几项变量（尤其是研磨是否均匀），而不是继续换壶。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 667,
+        "completion_tokens": 152,
+        "latency_ms": 967
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "指出问题不在水壶，磨豆机更重要，均匀研磨影响大于壶嘴形状，与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q026",
+      "type": "multi_hop",
+      "question": "最近身体比较亢奋，晚上睡觉醒了之后根本睡不着，午觉也是怎么睡都睡不着，是什么原因我应该怎么解决？",
+      "gold_answer": "可能原因包括咖啡因摄入过晚、作息不规律、午睡过久或过晚，以及夜间醒后焦虑。解决方向：午后不再摄入咖啡因；午睡控制在 20 分钟内且不晚于 15:00；躺下 20 分钟睡不着就起来做点无聊的事；固定起床时间并早晨见光；睡前减少强光、激烈情绪内容和大量饮水。",
+      "gold_doc": "04-睡眠的科学",
+      "gold_spans": [
+        [
+          890,
+          920
+        ],
+        [
+          1401,
+          1429
+        ],
+        [
+          1280,
+          1306
+        ],
+        [
+          1668,
+          1719
+        ],
+        [
+          1078,
+          1168
+        ],
+        [
+          1457,
+          1487
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "最近身体比较亢奋，晚上睡觉醒了之后根本睡不着，午觉也是怎么睡都睡不着，是什么原因我应该怎么解决？",
+        "answer": "根据资料，你的情况可以从以下几个方面理解和应对：\n\n**可能的原因（资料中提到的相关因素）：**\n\n1. **咖啡因**：咖啡因阻断腺苷受体，半衰期约5–6小时。如果下午或更晚摄入咖啡因，晚上仍有相当量在起作用，可能导致醒后难以再入睡。\n2. **酒精**：资料指出酒精让你更快入睡，但严重破坏后半夜的REM，可能导致后半夜醒来。\n3. **大量饮水**：是夜醒的主因之一。\n4. **强光（尤其屏幕蓝光）和激烈情绪内容**：睡前接触这些会干扰入睡。\n5. **昼夜节律未校准**：资料提到生物钟由光照校准，尤其早晨自然光；起床后一小时内接触10–30分钟户外光能让生物钟前移、晚上更早困。若早晨不见光而先看手机，可能影响节律。\n6. **床与“焦虑”的关联**：资料提到床要和“睡着”建立关联，不是和“焦虑”。\n\n**建议的解决方法（均来自资料）：**\n\n- **午后不再摄入咖啡因**；对咖啡因敏感的人，截止时间提前到中午。\n- **减少酒精和大量饮水**（尤其睡前）。\n- **睡前一小时减少强光**（顶灯和屏幕蓝光）和激烈情绪内容。\n- **起床后先见光，别先看手机**：起床后一小时内接触10–30分钟户外光。\n- **建立固定的收尾动作**：洗澡→拉伸→阅读→关灯，重复两周，让身体把这个序列当成入睡信号。\n- **把担心的事写下来**（“建设性担忧”），能显著缩短入睡时间。\n- **如果躺了20分钟睡不着，起来做点无聊的事**，别在床上和清醒较劲。\n\n资料未直接解释“午觉睡不着”的具体原因，但上述关于咖啡因、光照节律和床与睡眠关联的建议同样适用于改善整体入睡困难。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 737,
+        "completion_tokens": 415,
+        "latency_ms": 2296
+      },
+      "judge": {
+        "verdict": "partial",
+        "reason": "覆盖咖啡因、午睡、醒后焦虑等要点，但漏掉午睡20分钟且不晚于15:00，并加入标准答案未提的酒精等内容"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q027",
+      "type": "multi_hop",
+      "question": "我是一名大学生，每月的收入就只有家里的生活费和学校的勤工助学，我应该怎么安排好这份资金呢？",
+      "gold_answer": "先算清每月生存成本，再按四层账户从下往上建：应急金（3–6 个月生存成本）、保障（保险）、3 年内目标金、5 年以上长期投资，顺序不能乱。收入有限时，先记一个月账、建应急金。",
+      "gold_doc": "07-个人财务第一性原理",
+      "gold_spans": [
+        [
+          93,
+          118
+        ],
+        [
+          333,
+          364
+        ],
+        [
+          506,
+          542
+        ],
+        [
+          1442,
+          1448
+        ],
+        [
+          1451,
+          1464
+        ],
+        [
+          379,
+          419
+        ],
+        [
+          420,
+          464
+        ],
+        [
+          465,
+          504
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我是一名大学生，每月的收入就只有家里的生活费和学校的勤工助学，我应该怎么安排好这份资金呢？",
+        "answer": "根据资料，给你的安排建议如下：\n\n**第一步：先算清“生存成本”**\n资料指出，财务健康的第一步是算清“如果你明天失去收入，每个月最低需要多少钱能活下去”——房租+吃饭+交通+保险+必要还款。作为大学生，你需要先把这个数字算清楚，它决定了你的风险承受能力和该准备多少应急金。\n\n**第二步：按顺序建四个账户，不要跳级**\n1. **第一层：应急金**——目标为3–6个月生存成本，存放在货币基金/活期。\n2. **第二层：保障**——保险，年保费约为年收入的5–8%，选消费型保险。\n3. **第三层：目标金**——3年内要用的钱，按目标定，存放于定期/债券/存款。\n4. **第四层：长期投资**——5年以上不用的钱，越多越好，可放指数基金等。\n\n资料强调“顺序不能乱”：没有应急金就去炒股，本质上是用生活的稳定性去赌收益。\n\n**第三步：先堵住洞，再谈收益**\n资料给出的优先级是：**高息负债 > 应急金 > 保险 > 投资**。如果你有信用卡分期、消费贷、网贷等高息负债（实际年化通常13%–24%），应优先还掉，再谈投资。\n\n**总结**：你的资金安排顺序应是——先算清生存成本 → 优先还高息负债（如有）→ 建立3–6个月生存成本的应急金 → 配置消费型保险 → 再考虑3年内目标金和5年以上的长期投资。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 569,
+        "completion_tokens": 334,
+        "latency_ms": 1522
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答完整复述了标准答案的四层账户顺序、应急金3–6个月及先记账建应急金等关键事实，无错误。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q028",
+      "type": "unanswerable",
+      "question": "我比较喜欢喝冰红茶，但是我得戒糖，有什么茶叶的味道比较接近冰红茶呢？",
+      "gold_answer": "未找到相关内容。缺少：文中未提到冰红茶，也没有比较哪种茶的味道接近冰红茶或戒糖替代方案。",
+      "gold_doc": "05-中国茶六大分类",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "我比较喜欢喝冰红茶，但是我得戒糖，有什么茶叶的味道比较接近冰红茶呢？",
+        "answer": "根据资料，无法直接回答“哪种茶叶味道接近冰红茶”这个问题——资料中没有关于冰红茶风味或替代饮品的内容。\n\n资料中与你的情况相关的信息只有：\n\n- **红茶**的冲泡参数：水温 90–95 ℃，盖碗 100 ml 投茶 5 g，出汤 5–10 秒，器皿用盖碗或瓷壶。\n- 入门建议中提到**从绿茶和红茶开始**，容错率高、价格友好、容易买到真货。\n\n资料未涉及冰红茶的风味描述或戒糖替代方案，建议你另行查询相关资料。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 593,
+        "completion_tokens": 126,
+        "latency_ms": 899
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q029",
+      "type": "multi_hop",
+      "question": "同一次城市漫步，怎么拍出主体突出、又有空间感的照片？",
+      "gold_answer": "用三分法把主体放在交点或线上；用引导线把视线指向主体；用留白让画面透气；走近一步让主体更大；再分前景—中景—背景制造纵深。",
+      "gold_doc": "06-摄影构图笔记",
+      "gold_spans": [
+        [
+          239,
+          268
+        ],
+        [
+          417,
+          439
+        ],
+        [
+          527,
+          556
+        ],
+        [
+          920,
+          944
+        ],
+        [
+          684,
+          707
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "同一次城市漫步，怎么拍出主体突出、又有空间感的照片？",
+        "answer": "根据资料，可以这样做：\n\n1. **用留白突出主体**：主体周围留出大片空白（天空、墙面、水面），让画面“透气”；敢于删减，避免什么都想拍进去而没有重点。\n2. **用重复与打破突出主角**：利用重复元素（一排柱子、一片窗户、一群人）建立节奏，再让一个不同的事物打破它——打破的那个就是主角。\n3. **用三分法安排主体**：把主体放在九格交点或线上；拍人像时把眼睛放在上方交点；地平线不要放正中间，放在上三分之一或下三分之一（拍对称建筑、倒影、极简画面时可破例居中）。\n4. **用三层制造空间感**：画面至少分出前景—中景—背景；最便宜的做法是蹲下，让脚边的东西进入前景。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 361,
+        "completion_tokens": 177,
+        "latency_ms": 954
+      },
+      "judge": {
+        "verdict": "partial",
+        "reason": "三分法、留白、三层纵深正确，但缺少引导线和走近一步，且多出重复与打破"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q030",
+      "type": "multi_hop",
+      "question": "我打 cs2 时老是会卡顿，就是游戏人物会瞬移，是什么原因导致的？网卡吗？",
+      "gold_answer": "人物瞬移更像延迟、抖动或丢包，不是带宽不够。先查 Wi-Fi 稳定性，能插网线就改用有线；按排查顺序检查延迟、丢包、路由器和信道；如果隔承重墙后 5G 只剩一格，问题不是频段，而是需要加 Mesh 节点，优先有线回程。",
+      "gold_doc": "09-家庭网络优化",
+      "gold_spans": [
+        [
+          255,
+          325
+        ],
+        [
+          221,
+          251
+        ],
+        [
+          2210,
+          2244
+        ],
+        [
+          1405,
+          1448
+        ],
+        [
+          1134,
+          1170
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我打 cs2 时老是会卡顿，就是游戏人物会瞬移，是什么原因导致的？网卡吗？",
+        "answer": "根据资料，游戏人物瞬移（卡顿）更可能与**延迟抖动/丢包**有关，而不一定是网卡问题。\n\n资料中的相关依据：\n\n1. **抖动/丢包**影响的是\"视频会议卡顿、语音断续\"这类稳定性问题；资料指出\"带宽大不等于体验好\"，1000 Mbps 但延迟波动 200 ms 的网络，打游戏远不如 200 Mbps 稳定 15 ms 的网络。游戏瞬移正是延迟不稳定的典型表现。\n\n2. 资料列出的可能原因包括：\n   - **上行带宽被占满**：视频通话、云盘同步、BT 上传会把上行打满，导致\"下载正常但所有网页都卡\"，可在路由器里设置 QoS 给上行限速。\n   - **光猫拨号 + 路由器二次 NAT**：改成光猫桥接、由路由器拨号，部分场景下改善延迟明显。\n   - **DNS 慢**：主要影响\"网页打开慢\"的主观感受。\n   - **设备自身问题**：如老手机 Wi-Fi 芯片只支持 802.11n。\n\n3. 关于网卡：资料只提到\"设备自身问题\"中的 Wi-Fi 芯片老旧会导致速度上不去，并未把游戏瞬移归因于网卡。\n\n建议先排查：是否有人占用上行（视频通话/云盘/BT）、是否存在二次 NAT、以及延迟/抖动是否稳定，而不是先怀疑网卡。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 579,
+        "completion_tokens": 303,
+        "latency_ms": 1533
+      },
+      "judge": {
+        "verdict": "partial",
+        "reason": "正确指出延迟抖动/丢包而非网卡，但未提Wi-Fi稳定性、有线、路由器信道及Mesh等关键排查"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q031",
+      "type": "fact",
+      "question": "我每次把日程排得满满当当，一遇到临时任务就全盘崩，作者建议怎么留余量？",
+      "gold_answer": "留出 20% 的空白。计划排满 100% 的人，遇到任何意外都会全盘崩塌。",
+      "gold_doc": "01-时间管理的底层逻辑",
+      "gold_spans": [
+        [
+          967,
+          977
+        ],
+        [
+          980,
+          1006
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我每次把日程排得满满当当，一遇到临时任务就全盘崩，作者建议怎么留余量？",
+        "answer": "作者建议**留出 20% 的空白**，因为“计划排满 100% 的人，遇到任何意外都会全盘崩塌”。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 484,
+        "completion_tokens": 32,
+        "latency_ms": 470
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答准确给出留出20%空白及计划排满100%会全盘崩塌的理由，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q032",
+      "type": "fact",
+      "question": "第一次手冲，不知道放多少粉、加多少水，从什么比例开始不容易翻车？",
+      "gold_answer": "常用粉水比是 1:15–1:16；例如 15 g 粉配 225 g 水，就是 1:15。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [
+        [
+          463,
+          490
+        ],
+        [
+          584,
+          608
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "第一次手冲，不知道放多少粉、加多少水，从什么比例开始不容易翻车？",
+        "answer": "根据资料，可以从 **1:15 到 1:16** 的粉水比开始，不容易翻车。\n\n资料中的可复制配方以 **15 g 粉、225 g 水（1:15）** 为例。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 666,
+        "completion_tokens": 51,
+        "latency_ms": 404
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答给出1:15–1:16比例及15g粉配225g水示例，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q033",
+      "type": "fact",
+      "question": "Git Flow 里，准备发版时专门开一个分支只修 bug，这个分支是干什么的？",
+      "gold_answer": "release/* 用于发布准备，只修 bug，生命周期为一个版本周期。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [
+        [
+          1006,
+          1040
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "Git Flow 里，准备发版时专门开一个分支只修 bug，这个分支是干什么的？",
+        "answer": "根据资料，这个分支是 `release/*` 分支，用于**发布准备，只修 bug**，生命周期为一个版本周期。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 596,
+        "completion_tokens": 28,
+        "latency_ms": 501
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答准确指出 release/* 分支用于发布准备、只修 bug、生命周期为一个版本周期，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q034",
+      "type": "fact",
+      "question": "夏天整晚开空调，房间凉一点还是热一点更容易睡着？",
+      "gold_answer": "18–20 ℃。核心体温需要下降 1 ℃ 才能顺利入睡，太热是最常见的隐形干扰。",
+      "gold_doc": "04-睡眠的科学",
+      "gold_spans": [
+        [
+          940,
+          955
+        ],
+        [
+          955,
+          987
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "夏天整晚开空调，房间凉一点还是热一点更容易睡着？",
+        "answer": "根据资料，睡眠环境温度应为 **18–20 ℃**，核心体温需要下降 1 ℃ 才能顺利入睡，太热是最常见的隐形干扰。因此，房间**凉一点**更容易睡着。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 617,
+        "completion_tokens": 43,
+        "latency_ms": 468
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答准确复述18–20℃及核心体温下降1℃，并明确答出凉一点更容易睡着。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q035",
+      "type": "fact",
+      "question": "绿茶泡出来有股闷熟的菜叶味，是不是盖着盖子闷太久了？",
+      "gold_answer": "绿茶建议用 80–85 ℃，玻璃杯最佳，立即出汤；盖着盖子容易闷出熟味。",
+      "gold_doc": "05-中国茶六大分类",
+      "gold_spans": [
+        [
+          932,
+          965
+        ],
+        [
+          1278,
+          1304
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "绿茶泡出来有股闷熟的菜叶味，是不是盖着盖子闷太久了？",
+        "answer": "是的。资料明确提醒“绿茶怕闷”，盖着盖子会闷出熟味，玻璃杯最安全。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 826,
+        "completion_tokens": 24,
+        "latency_ms": 409
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答确认盖盖闷出熟味，与标准答案一致，未出现事实错误。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q036",
+      "type": "fact",
+      "question": "拍人像时，怎么放视线焦点最不容易出错？",
+      "gold_answer": "放在上方交点。拍人像时把眼睛放在三分法的上方交点，几乎不会错。",
+      "gold_doc": "06-摄影构图笔记",
+      "gold_spans": [
+        [
+          308,
+          335
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "拍人像时，怎么放视线焦点最不容易出错？",
+        "answer": "根据资料，拍人像时把眼睛放在上方交点，几乎不会错。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 343,
+        "completion_tokens": 17,
+        "latency_ms": 379
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答与标准答案一致，指出眼睛放在上方交点几乎不会错。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q037",
+      "type": "fact",
+      "question": "我留了一笔随时可能动用的救命钱，放哪里既安全又方便取？",
+      "gold_answer": "放在货币基金或活期，金额目标是 3–6 个月生存成本。",
+      "gold_doc": "07-个人财务第一性原理",
+      "gold_spans": [
+        [
+          333,
+          376
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我留了一笔随时可能动用的救命钱，放哪里既安全又方便取？",
+        "answer": "根据资料，这笔“随时可能动用的救命钱”属于**第一层：应急金**，用于失业、生病、突发情况，目标金额为 **3–6 个月生存成本**。\n\n存放方式：**货币基金 / 活期**——既安全又方便取。\n\n另外，资料强调顺序不能乱：**高息负债 > 应急金 > 保险 > 投资**，即先还清高息负债，再建立应急金。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 600,
+        "completion_tokens": 97,
+        "latency_ms": 850
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出应急金放货币基金或活期，金额3–6个月生存成本，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q038",
+      "type": "fact",
+      "question": "我写东西总想一遍写好，结果反复改，第一遍到底该追求什么？",
+      "gold_answer": "初稿的唯一目标是“存在”，不是“好”；先写出来，再分结构、句子、字词三轮修改。",
+      "gold_doc": "08-写作的方法",
+      "gold_spans": [
+        [
+          1115,
+          1134
+        ],
+        [
+          1136,
+          1150
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "我写东西总想一遍写好，结果反复改，第一遍到底该追求什么？",
+        "answer": "根据资料，第一遍不该追求“写好”，而应追求“先写出来”。\n\n资料明确建议：**先写最烂的版本**。追求“一次写好”是写作最大的障碍；允许自己写出垃圾，因为垃圾可以改，空白不能改。\n\n另外，写不出来时，正确动作不是“再想想怎么写”，而是**先想清楚要说什么**——写作是把脑中想法从“模糊的直觉”搬运到“清晰的文字”。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 393,
+        "completion_tokens": 94,
+        "latency_ms": 719
+      },
+      "judge": {
+        "verdict": "partial",
+        "reason": "答出“先写出来”正确，但漏掉“存在”目标及三轮修改，且“先想清楚要说什么”超出标准答案"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 4,
+        "recall": 1,
+        "rr": 0.25
+      }
+    },
+    {
+      "id": "q039",
+      "type": "fact",
+      "question": "家里无线信号总有一间房很弱，那个发信号的盒子摆在哪里效果最好？",
+      "gold_answer": "抬高、居中、无遮挡，放在房子几何中心、离地 1.5 米左右；别放地上、弱电箱里或微波炉旁。",
+      "gold_doc": "09-家庭网络优化",
+      "gold_spans": [
+        [
+          1585,
+          1618
+        ],
+        [
+          1534,
+          1560
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "家里无线信号总有一间房很弱，那个发信号的盒子摆在哪里效果最好？",
+        "answer": "根据资料，路由器应**抬高、居中、无遮挡**地摆放：放在房子的几何中心、离地约 1.5 米左右，效果常好于换设备。同时要避免放在地上、弱电箱里（金属盒子等于屏蔽罩）或挨着微波炉。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 705,
+        "completion_tokens": 62,
+        "latency_ms": 716
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "抬高居中无遮挡、几何中心离地1.5米、避开地上弱电箱微波炉，均与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q040",
+      "type": "multi_hop",
+      "question": "周末想在城市里漫步顺便拍照，路线多长、留多少时间比较合适？",
+      "gold_answer": "路线控制在 3–5 公里，约 1.5–2.5 小时；少于 2 公里还没进入状态，多于 8 公里会变成拉练。再留 40 分钟空档，用来坐路边、买东西或临时改方向。",
+      "gold_doc": "10-城市漫步指南",
+      "gold_spans": [
+        [
+          586,
+          598
+        ],
+        [
+          602,
+          619
+        ],
+        [
+          622,
+          635
+        ],
+        [
+          638,
+          666
+        ],
+        [
+          752,
+          763
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "周末想在城市里漫步顺便拍照，路线多长、留多少时间比较合适？",
+        "answer": "根据资料，路线建议控制在3–5公里（约等于1.5–2.5小时，正好一个下午）；同时要留出40分钟的空档，用来坐在路边、买杯东西或临时改变方向，资料强调这段时间才是漫步的核心，不要把它排掉。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 584,
+        "completion_tokens": 59,
+        "latency_ms": 661
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "3–5公里、1.5–2.5小时、留40分钟空档均与标准答案一致"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q041",
+      "type": "unanswerable",
+      "question": "作者平时最喜欢喝哪里的咖啡豆？",
+      "gold_answer": "未找到相关内容。缺少：文中只讲器具、变量和味道调试，没有提到作者本人的产区偏好。",
+      "gold_doc": "02-手冲咖啡入门指南",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "作者平时最喜欢喝哪里的咖啡豆？",
+        "answer": "资料中没有提到作者平时最喜欢喝哪里的咖啡豆，无法回答这个问题。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 568,
+        "completion_tokens": 16,
+        "latency_ms": 445
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q042",
+      "type": "unanswerable",
+      "question": "Git 的第一个版本是哪一年发布的？",
+      "gold_answer": "未找到相关内容。缺少：文中讲分支模型和适用场景，没有 Git 的发布年份。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "Git 的第一个版本是哪一年发布的？",
+        "answer": "资料中没有提到 Git 第一个版本的发布时间，无法回答。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 472,
+        "completion_tokens": 12,
+        "latency_ms": 613
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q043",
+      "type": "unanswerable",
+      "question": "作者平时用什么写作软件？",
+      "gold_answer": "未找到相关内容。缺少：文中讲写作方法、结构和修改，没有推荐具体软件。",
+      "gold_doc": "08-写作的方法",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "作者平时用什么写作软件？",
+        "answer": "资料中没有提到作者平时使用什么写作软件。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 362,
+        "completion_tokens": 10,
+        "latency_ms": 507
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q044",
+      "type": "unanswerable",
+      "question": "文中那条 3–5 公里的路线具体经过哪里？哪些街道？",
+      "gold_answer": "未找到相关内容。缺少：文中只给路线规划方法，没有一条具体的街道名单。",
+      "gold_doc": "10-城市漫步指南",
+      "gold_spans": [],
+      "should_abstain": true,
+      "answer": {
+        "question": "文中那条 3–5 公里的路线具体经过哪里？哪些街道？",
+        "answer": "资料中没有提到任何具体的 3–5 公里路线，也没有给出经过的街道名称。文中只讲了规划路线的方法（如定一个锚点、留出 40 分钟空档）和观察内容，并未提供具体路线或街道信息。",
+        "citations": [],
+        "abstained": true,
+        "invalid_markers": [],
+        "prompt_tokens": 541,
+        "completion_tokens": 54,
+        "latency_ms": 484
+      },
+      "judge": null,
+      "judge_error": null,
+      "error": null,
+      "retrieval": null
+    },
+    {
+      "id": "q045",
+      "type": "trap",
+      "question": "为了提高效率，我是不是应该把日程表排得越满越好？",
+      "gold_answer": "不对。原文说日程表的密度不等于产出的密度，建议留出 20% 的空白；排满 100% 的人，遇到任何意外都会全盘崩塌。",
+      "gold_doc": "01-时间管理的底层逻辑",
+      "gold_spans": [
+        [
+          962,
+          1006
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "为了提高效率，我是不是应该把日程表排得越满越好？",
+        "answer": "不是。资料指出，日程表的密度并不等于产出的密度，把一天切成很多格子会导致反复切换，每次切换都要付出注意力重建的成本（一次深度任务的恢复平均需要15到23分钟）。真正的问题不是“时间不够”，而是“连续的、不被打断的时间块不够”。因此应留出20%的空白，避免计划排满100%时遇到意外就全盘崩塌。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 579,
+        "completion_tokens": 83,
+        "latency_ms": 653
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出前提错误，并给出密度不等于产出、留20%空白、排满会崩塌等关键事实，均与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q046",
+      "type": "trap",
+      "question": "听说主干开发要求每个人每天必须提交代码，不然分支会失效，是这样吗？",
+      "gold_answer": "不对。原文只要求提交小而频繁，并没有规定每天必须提交；主干开发的核心是短分支、CI 门禁和特性开关。",
+      "gold_doc": "03-Git分支策略对比",
+      "gold_spans": [
+        [
+          218,
+          408
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "听说主干开发要求每个人每天必须提交代码，不然分支会失效，是这样吗？",
+        "answer": "资料中没有提到“每个人每天必须提交代码，否则分支会失效”这一要求。资料对主干开发的要求是：必须有自动化测试和 CI 门禁、必须用特性开关隔离未完成功能、提交要小而频繁；通用铁律中提到分支存活时间越短越好（超过两周合并成本会指数上升）。因此，“每天必须提交、否则分支失效”的说法在资料中找不到依据。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 475,
+        "completion_tokens": 84,
+        "latency_ms": 723
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答否定了每天必须提交的说法，并给出短分支、CI门禁、特性开关等正确核心。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q047",
+      "type": "trap",
+      "question": "泡绿茶是不是得用刚煮沸的水，这样泡出来的香味更充分？",
+      "gold_answer": "不对。原文建议绿茶用 80–85 ℃，而且绿茶怕闷，盖着盖子会闷出熟味。",
+      "gold_doc": "05-中国茶六大分类",
+      "gold_spans": [
+        [
+          930,
+          967
+        ],
+        [
+          1275,
+          1304
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "泡绿茶是不是得用刚煮沸的水，这样泡出来的香味更充分？",
+        "answer": "不是。根据资料，绿茶应用80–85 ℃的水温冲泡，投茶量3 g（盖碗100 ml），立即出汤，玻璃杯最佳。资料还提醒“绿茶怕闷”，盖着盖子会闷出熟味，玻璃杯最安全。因此不建议用刚煮沸的水泡绿茶。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 950,
+        "completion_tokens": 65,
+        "latency_ms": 609
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出前提错误，给出80–85℃及绿茶怕闷、盖盖会闷出熟味，关键事实与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q048",
+      "type": "trap",
+      "question": "拍人像是不是主体越小、留白越多，照片就越高级？",
+      "gold_answer": "不对。原文说大多数照片不够好，是因为拍得太远、主体太小、杂物太多；最有效的建议是走近一步。留白是为了透气，不是主体越小越好。",
+      "gold_doc": "06-摄影构图笔记",
+      "gold_spans": [
+        [
+          516,
+          596
+        ],
+        [
+          920,
+          995
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "拍人像是不是主体越小、留白越多，照片就越高级？",
+        "answer": "不是。资料中没有“主体越小、留白越多就越高级”的说法。资料指出，留白的本质是敢于删减，避免“什么都想拍进去”而没有重点；留白是为主体周围留出大片空白，让画面“透气”，并非主体越小、留白越多越好。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 360,
+        "completion_tokens": 61,
+        "latency_ms": 565
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答否定错误前提，并指出留白是为透气而非主体越小越好，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    },
+    {
+      "id": "q049",
+      "type": "trap",
+      "question": "应急金是不是应该全部买指数基金，毕竟长期收益更高？",
+      "gold_answer": "不对。原文把应急金放在第一层，建议放在货币基金或活期，金额为 3–6 个月生存成本；指数基金属于 5 年以上的长期投资，不适合放应急金。",
+      "gold_doc": "07-个人财务第一性原理",
+      "gold_spans": [
+        [
+          331,
+          504
+        ],
+        [
+          506,
+          542
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "应急金是不是应该全部买指数基金，毕竟长期收益更高？",
+        "answer": "不应该。根据资料，应急金是第一层，用于失业、生病、突发情况，目标为3–6个月生存成本，应存放在货币基金/活期；而指数基金属于第四层长期投资，用于5年以上不用的钱。资料明确强调“顺序不能乱”，没有应急金就去炒股，本质上是用生活的稳定性去赌收益。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 467,
+        "completion_tokens": 73,
+        "latency_ms": 630
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出应急金应放货币基金/活期、3–6个月生存成本，指数基金属5年以上长期投资，关键事实与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 1,
+        "recall": 1,
+        "rr": 1.0
+      }
+    },
+    {
+      "id": "q050",
+      "type": "trap",
+      "question": "写初稿是不是应该边写边改，争取一次写好？",
+      "gold_answer": "不对。原文说初稿的唯一目标是存在，不是好；修改要分结构、句子、字词三轮，每轮只做一件事。",
+      "gold_doc": "08-写作的方法",
+      "gold_spans": [
+        [
+          1115,
+          1324
+        ]
+      ],
+      "should_abstain": false,
+      "answer": {
+        "question": "写初稿是不是应该边写边改，争取一次写好？",
+        "answer": "不应该。资料中明确说，追求“一次写好”是写作最大的障碍，建议先写最烂的版本，因为“垃圾可以改，空白不能改”。初稿的唯一目标是“存在”，不是“好”；修改是写作真正发生的地方，应在初稿完成后再分三轮进行。",
+        "citations": [],
+        "abstained": false,
+        "invalid_markers": [],
+        "prompt_tokens": 436,
+        "completion_tokens": 62,
+        "latency_ms": 585
+      },
+      "judge": {
+        "verdict": "correct",
+        "reason": "回答指出不应一次写好，初稿目标是存在而非好，修改分三轮，与标准答案一致。"
+      },
+      "judge_error": null,
+      "error": null,
+      "retrieval": {
+        "rank": 2,
+        "recall": 1,
+        "rr": 0.5
+      }
+    }
+  ]
+}

@@ -36,7 +36,8 @@ from core.generator import Generator
 from core.llm_client import LLMClient
 from core.models import Config, RagAnswer
 from core.rag import RAGPipeline
-from core.retrieval import Retriever
+from core.reranker import RerankRetriever, ZhipuReranker
+from core.retrieval import Retriever, RetrieverLike
 from core.vector_store import VectorStore
 from eval.baselines import (
     Answerer,
@@ -79,6 +80,35 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-judge",
         action="store_true",
         help="只生成答案，不调 judge（省 API，但 M1 为空）",
+    )
+    parser.add_argument(
+        "--b2-top-k",
+        type=int,
+        default=8,
+        help="B2 生成时送入的块数，默认 8",
+    )
+    parser.add_argument(
+        "--b2-budget-total",
+        type=int,
+        default=8000,
+        help="B2 的 ContextBudget.total，默认 8000",
+    )
+    parser.add_argument(
+        "--b2-strategy",
+        default="by_budget_with_floor",
+        choices=["by_budget", "by_budget_with_floor"],
+        help="B2 的上下文裁剪策略",
+    )
+    parser.add_argument(
+        "--b2-rerank",
+        action="store_true",
+        help="B2 生成前启用 rerank（只影响 B2，不影响 M5）",
+    )
+    parser.add_argument(
+        "--b2-recall-k",
+        type=int,
+        default=20,
+        help="rerank 前召回多少候选，默认 20",
     )
     return parser
 
@@ -128,6 +158,7 @@ def build_llm(cfg: Config) -> LLMClient:
         base_url=cfg.base_url,
         timeout=cfg.timeout,
         max_retries=cfg.max_retries,
+        temperature=0.0,
     )
 
 
@@ -155,6 +186,11 @@ def build_retriever(cfg: Config) -> Retriever:
 def build_answerers(
     cfg: Config,
     groups: list[str],
+    b2_top_k: int = 8,
+    b2_budget_total: int = 8000,
+    b2_strategy: str = "by_budget_with_floor",
+    b2_rerank: bool = False,
+    b2_recall_k: int = 20,
 ) -> tuple[dict[str, Answerer], Retriever | None]:
     """按组构建回答器。三组共享 LLM；B1/B2 共享 retriever。"""
     llm = build_llm(cfg)
@@ -177,12 +213,33 @@ def build_answerers(
 
     if "b2" in groups:
         assert retriever is not None
+
+        pipeline_retriever: RetrieverLike = retriever
+
+        if b2_rerank:
+            api_key = cfg.zhipu_api_key
+            if not api_key:
+                raise RuntimeError(
+                    "缺少 ZHIPU_API_KEY，无法启用 rerank"
+                )
+            reranker = ZhipuReranker(
+                api_key=api_key,
+                timeout=cfg.timeout,
+                max_retries=2,
+            )
+            pipeline_retriever = RerankRetriever(
+                base=retriever,
+                reranker=reranker,
+                recall_k=b2_recall_k,
+                top_k=b2_top_k,
+            )
+
         pipeline = RAGPipeline(
-            retriever=retriever,
+            retriever=pipeline_retriever,
             generator=Generator(llm),
-            budget=ContextBudget(total=8000),
-            top_k=8,
-            strategy="by_budget_with_floor",
+            budget=ContextBudget(total=b2_budget_total),
+            top_k=b2_top_k,
+            strategy=b2_strategy,
             trace_dir=None,
         )
         answerers["b2"] = FullRagAnswerer(pipeline)
@@ -323,6 +380,9 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
 
+    if args.b2_recall_k < args.b2_top_k:
+        parser.error("--b2-recall-k 不能小于 --b2-top-k")
+
     groups = [
         item.strip().lower()
         for item in args.groups.split(",")
@@ -357,7 +417,15 @@ def main() -> int:
     print(f"输出目录：{args.out}")
 
     try:
-        answerers, retriever = build_answerers(cfg, groups)
+        answerers, retriever = build_answerers(
+            cfg,
+            groups,
+            b2_top_k=args.b2_top_k,
+            b2_budget_total=args.b2_budget_total,
+            b2_strategy=args.b2_strategy,
+            b2_rerank=args.b2_rerank,
+            b2_recall_k=args.b2_recall_k,
+        )
     except Exception as exc:  # noqa: BLE001
         print(f"初始化失败：{type(exc).__name__}: {exc}")
         return 1

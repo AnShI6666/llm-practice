@@ -7,14 +7,14 @@ from pathlib import Path
 from core.context import ContextBudget, trim_by_budget
 from core.generator import Generator
 from core.models import Chunk, RagAnswer
-from core.retrieval import Retriever
+from core.retrieval import RetrieverLike
 
 logger = logging.getLogger(__name__)
 
 class RAGPipeline:
     def __init__(
         self,
-        retriever: Retriever,
+        retriever: RetrieverLike,
         generator: Generator,
         budget: ContextBudget,
         top_k: int = 8,
