@@ -38,6 +38,8 @@ htmlcov/
 
 # ===== 数据与产物（大文件不要进 Git）=====
 data/*
+!data/sample_docs/
+!data/sample_docs/*.md
 !data/eval/
 data/index/
 data/raw/

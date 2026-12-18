@@ -104,7 +104,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-`requirements.txt` 当前包含 8 个依赖：
+`requirements.txt` 当前包含 10 个依赖：
 
 ```text
 openai>=1.0.0
@@ -116,6 +116,9 @@ faiss-cpu>=1.7.0
 numpy>=1.24.0
 pytest>=8.0.0
 jieba>=0.42.1
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+streamlit>=1.40.0
 ```
 
 > 可选开发工具（未写入 requirements）：`pytest-cov`（覆盖率）、`mypy`（类型检查，配置见 `pyproject.toml`）。

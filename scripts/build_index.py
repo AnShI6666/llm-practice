@@ -1,6 +1,7 @@
 """把 data/raw 下的文档切块、向量化、建索引。"""
 import sys
 import time
+import argparse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from core.config import load_config, ConfigError
@@ -9,7 +10,18 @@ from core.ingest import ingest
 from core.embedding import EmbeddingClient, EmbeddingError
 from core.vector_store import VectorStore
 
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="把语料切块、向量化、建索引")
+    parser.add_argument(
+        "--corpus",
+        type=Path,
+        default=Path("data/raw/test_corpus"),
+        help="语料目录（默认 data/raw/test_corpus）",
+    )
+    return parser
+
 def main() -> int:
+    args = build_parser().parse_args()
     # 1. 加载配置
     try:
         cfg = load_config()
@@ -21,7 +33,7 @@ def main() -> int:
         print("错误：请在 .env 中配置 ZHIPU_API_KEY 才能进行向量化。")
         return 1
 
-    corpus = Path("data/raw/test_corpus")
+    corpus = args.corpus
     if not corpus.exists():
         print(f"错误：找不到语料库目录 {corpus}")
         return 1
