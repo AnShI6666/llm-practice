@@ -104,7 +104,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-`requirements.txt` 当前包含 10 个依赖：
+`requirements.txt` 当前包含 11 个依赖：
 
 ```text
 openai>=1.0.0
