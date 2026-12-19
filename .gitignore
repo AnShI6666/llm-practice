@@ -67,3 +67,6 @@ data/eval_results/smoke/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ===== 文件 =====
+Agents.md
