@@ -35,7 +35,8 @@
    ```
 
    > 如果 PowerShell 禁止执行 `Activate.ps1`，可以直接用 `.\.venv\Scripts\python.exe` 替代后面的 `python`。
-
+   > 如果"cd llm-practice"报错说明目录错了，按你实际 clone 的目录进入
+   > 如果"python -m venv .venv" python 命令报“系统找不到指定的路径”，改用：py -3.13 -m venv .venv
 2. 配置两个 Key
 
    ```powershell
@@ -70,18 +71,31 @@
 
 5. （可选）启动服务
 
+   以下命令都在仓库根目录执行；`uvicorn` 需要先在当前终端激活 `.venv`。
+
    ```powershell
    uvicorn app.main:app --port 8000
    ```
 
-   浏览器打开 `http://127.0.0.1:8000/docs`；或者用 Docker 同时启动 API + UI：
+   > 如果没有激活 venv，改用：
+   > `.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000`
+
+   浏览器打开 `http://127.0.0.1:8000/docs`。
+
+   或者用 Docker 同时启动 API + UI：
 
    ```powershell
    docker compose up --build
    ```
 
-   没有 `.env` 时会提示“配置错误：未找到 DEEPSEEK_API_KEY”；没有索引时会提示“找不到索引，请先运行 scripts/build_index.py”，不会直接抛一长串 traceback。
+   - UI：`http://localhost:8501`
+   - API 文档：`http://127.0.0.1:8000/docs`
+   - Docker 命令不依赖 venv，但必须在仓库根目录执行。
+   - 如果本机已有旧容器占用 8000/8501，先在原项目目录执行 `docker compose down`。
+   - 浏览器请访问上面的宿主机地址，不要访问容器内网地址 `api:8000`。
 
+   没有 `.env` 时会提示“配置错误：未找到 DEEPSEEK_API_KEY”；没有索引时会提示“找不到索引，请先运行 scripts/build_index.py”，不会直接抛一长串 traceback。
+   全新目录验收记录（实际约 10 分钟、卡点与修复）见 [docs/quickstart-acceptance.md](docs/quickstart-acceptance.md)。
 ---
 
 ## 1. 这个项目解决什么问题
@@ -156,7 +170,7 @@
 ### 3.2 安装依赖
 
 ```bash
-python -m venv .venv
+py -3.13 -m venv .venv
 
 # Windows PowerShell
 .\.venv\Scripts\Activate.ps1
