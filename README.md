@@ -2,8 +2,8 @@
 
 > 一个练习项目：把「调用大模型 → 错误分类与重试 → 文档加载 → 文本分块 → 向量化 → FAISS 检索 → 带引用/可拒答 RAG → 可复现评测与优化」做成**可复用、可测试、可度量**的代码。
 >
-> **当前已完成**：第 1 阶段（配置 / LLM 客户端 / 日志 / 命令行）、第 5 周（Markdown·PDF 解析 + 三种分块策略 + 对比实验）、第 6 周（智谱 `embedding-3` 向量化 + FAISS 索引）、第 7 周（带引用与拒答的端到端 RAG）、第 8 周（50 条评测集 + 三组 baseline + LLM-as-judge）、第 9 周（BM25 + RRF + rerank 消融、prompt v2、预算实验与报告 v2）。
-> **尚未实现**：FastAPI / Docker / 界面、手搓 Agent —— 见[第 9 节](#9-路线图与评测现状)。
+> **当前进度**：第 1 阶段（配置 / LLM 客户端 / 日志 / 命令行）、第 5 周（Markdown·PDF 解析 + 三种分块策略 + 对比实验）、第 6 周（智谱 `embedding-3` 向量化 + FAISS 索引）、第 7 周（带引用与拒答的端到端 RAG）、第 8 周（50 条评测集 + 三组 baseline + LLM-as-judge）、第 9 周（BM25 + RRF + rerank 消融、prompt v2、预算实验与报告 v2）；第 10 周已完成 FastAPI / Streamlit / Docker，交付文档收尾中。
+> **尚未实现**：手搓 Agent / Agent 工具调用（第 11 周起）—— 见[第 9 节](#9-路线图与评测现状)。
 
 ## 0. 30 秒看懂现在能做什么
 
@@ -19,6 +19,68 @@
 | 110 个单元测试（全部离线、不消耗 API 额度） | `python -m pytest` |
 
 当前检索消融（30 条可回答样本）：R0 dense 的 Recall@1 70.0%、MRR 0.842；R3 混合检索 + rerank 的 Recall@1 80.0%、MRR 0.900、最小 k=2。完整分析与负结果见 [docs/retrieval-report-v2.md](docs/retrieval-report-v2.md)；**Recall@5 已饱和，不能当作「检索能力达标」的证据**（原因见第 9.3 节）。
+
+## 5 分钟跑起来（从零开始）
+
+**环境**：Python 3.13；Docker Desktop（可选）
+
+1. 克隆并安装
+
+   ```powershell
+   git clone https://github.com/AnShI6666/llm-practice.git
+   cd llm-practice
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
+   > 如果 PowerShell 禁止执行 `Activate.ps1`，可以直接用 `.\.venv\Scripts\python.exe` 替代后面的 `python`。
+
+2. 配置两个 Key
+
+   ```powershell
+   Copy-Item .env.example .env
+   notepad .env
+   ```
+
+   `.env` 里填两个值：
+
+   ```ini
+   DEEPSEEK_API_KEY=sk-你的DeepSeek密钥
+   ZHIPU_API_KEY=你的智谱密钥
+   ```
+
+   建索引和检索需要 `ZHIPU_API_KEY`；问答需要 `DEEPSEEK_API_KEY`。
+
+3. 建索引（第一次必须先做）
+
+   ```powershell
+   python scripts/build_index.py --corpus data/sample_docs
+   ```
+
+   用自带样例语料，生成 `data/index/faiss.faiss` 和 `faiss.pkl`，约 1 分钟。
+
+4. 问答
+
+   ```powershell
+   python scripts/ask.py "手冲水温是多少"
+   ```
+
+   第一次成功的标志：回答里带 `[1]` 这样的引用编号。
+
+5. （可选）启动服务
+
+   ```powershell
+   uvicorn app.main:app --port 8000
+   ```
+
+   浏览器打开 `http://127.0.0.1:8000/docs`；或者用 Docker 同时启动 API + UI：
+
+   ```powershell
+   docker compose up --build
+   ```
+
+   没有 `.env` 时会提示“配置错误：未找到 DEEPSEEK_API_KEY”；没有索引时会提示“找不到索引，请先运行 scripts/build_index.py”，不会直接抛一长串 traceback。
 
 ---
 
@@ -77,7 +139,7 @@
 | Windows 启动脚本 | `run.bat` | 切 UTF-8、用 `.venv` 解释器运行 `main.py %*`、结束 `pause` |
 | 阶段 1 遗留示例 | `hello_llm.py` | 硬编码问题、只读进程环境变量、无错误处理；保留作最小调用示例 |
 
-**明确未实现**：FastAPI / Docker / 界面、流式输出、多轮对话、Agent 工具调用（第 10 周起）。
+**明确未实现**：流式输出、多轮对话、Agent 工具调用（第 11 周起）；生产级鉴权、任务队列和多用户隔离也不在本演示范围内。
 
 ---
 
@@ -104,7 +166,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-`requirements.txt` 当前包含 11 个依赖：
+`requirements.txt` 当前包含 12 个依赖：
 
 ```text
 openai>=1.0.0
@@ -696,15 +758,15 @@ options:
 
 ### 9.1 路线图
 
-| 阶段 | 内容 | 状态 |
-| --- | --- | --- |
+| 阶段 | 内容 | 状态    |
+| --- | --- |-------|
 | 第 1 阶段 | 环境、跑通 API、配置校验、异常分类、重试、日志、命令行 | ✅ 已完成 |
 | 第 5 周 | 文档解析与分块（markdown / pdf + 三种策略 + 对比实验 + 报告） | ✅ 已完成 |
 | 第 6 周 | 向量化（智谱 embedding-3）+ FAISS 索引 + 检索 + Recall/MRR 报告 | ✅ 已完成 |
 | 第 7 周 | 端到端问答 + 引用溯源 + 拒答 | ✅ 已完成 |
 | 第 8 周 | 50 条评测集 + B0/B1/B2 基线 + LLM-as-judge | ✅ 已完成 |
 | 第 9 周 | BM25 + RRF + rerank 消融、prompt v2、预算实验、报告 v2 | ✅ 已完成 |
-| 第 10 周 | FastAPI / Streamlit / Docker / 交付文档 | ⏳ 未开始 |
+| 第 10 周 | FastAPI / Streamlit / Docker / 交付文档 | 🚧 进行中（API / UI / Docker 已完成） |
 | 第 11 周 | 手搓 agent loop + 工具调用 | ⏳ 未开始 |
 | 第 12 周 | workflow vs agent 对照实验 | ⏳ 未开始 |
 | 第 13 周 | 全链路 trace 与失败分析 | ⏳ 未开始 |
