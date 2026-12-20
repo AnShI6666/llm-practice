@@ -2,25 +2,27 @@
 
 > 一个练习项目：把「调用大模型 → 错误分类与重试 → 文档加载 → 文本分块 → 向量化 → FAISS 检索 → 带引用/可拒答 RAG → 可复现评测与优化」做成**可复用、可测试、可度量**的代码。
 >
-> **当前进度**：第 1 阶段（配置 / LLM 客户端 / 日志 / 命令行）、第 5 周（Markdown·PDF 解析 + 三种分块策略 + 对比实验）、第 6 周（智谱 `embedding-3` 向量化 + FAISS 索引）、第 7 周（带引用与拒答的端到端 RAG）、第 8 周（50 条评测集 + 三组 baseline + LLM-as-judge）、第 9 周（BM25 + RRF + rerank 消融、prompt v2、预算实验与报告 v2）；第 10 周已完成 FastAPI / Streamlit / Docker，交付文档收尾中。
+> **当前进度**：第 1 阶段（配置 / LLM 客户端 / 日志 / 命令行）、第 5 周（Markdown·PDF 解析 + 三种分块策略 + 对比实验）、第 6 周（智谱 `embedding-3` 向量化 + FAISS 索引）、第 7 周（带引用与拒答的端到端 RAG）、第 8 周（50 条评测集 + 三组 baseline + LLM-as-judge）、第 9 周（BM25 + RRF + rerank 消融、prompt v2、预算实验与报告 v2）；第 10 周已完成 FastAPI / Streamlit / Docker / 交付文档。
 > **尚未实现**：手搓 Agent / Agent 工具调用（第 11 周起）—— 见[第 9 节](#9-路线图与评测现状)。
 
 ## 0. 30 秒看懂现在能做什么
 
-| 能力 | 命令 / 入口 |
-| --- | --- |
-| 问 DeepSeek 一个问题（日志、错误分类、按错误类型重试） | `python main.py "什么是 RAG？"` |
+| 能力                                                                   | 命令 / 入口 |
+|----------------------------------------------------------------------| --- |
+| 问 DeepSeek 一个问题（日志、错误分类、按错误类型重试）                                     | `python main.py "什么是 RAG？"` |
 | 把 Markdown / PDF 解析成统一的 `Document`，再切块（fixed / recursive / semantic） | `core/loaders/` + `core/ingest.py` |
-| 对 10 篇语料跑分块对比实验（5 个指标） | `python scripts/compare_chunking.py` |
-| 用智谱 `embedding-3`（1024 维）建 FAISS 向量索引 | `python scripts/build_index.py` |
-| 带引用、拒答和上下文预算裁剪的 RAG 问答 | `python scripts/ask.py "手冲咖啡水温多少合适？"` |
-| 用 50 条评测集跑 B0/B1/B2 端到端评测 | `python eval/run_eval.py --groups b0,b1,b2` |
-| R0–R3 检索消融（dense / BM25 / hybrid / rerank） | `python scripts/eval_retrieval.py --retriever hybrid_rerank` |
-| 110 个单元测试（全部离线、不消耗 API 额度） | `python -m pytest` |
+| 对 10 篇语料跑分块对比实验（5 个指标）                                               | `python scripts/compare_chunking.py` |
+| 用智谱 `embedding-3`（1024 维）建 FAISS 向量索引                                | `python scripts/build_index.py` |
+| 带引用、拒答和上下文预算裁剪的 RAG 问答                                               | `python scripts/ask.py "手冲咖啡水温多少合适？"` |
+| 用 50 条评测集跑 B0/B1/B2 端到端评测                                            | `python eval/run_eval.py --groups b0,b1,b2` |
+| R0–R3 检索消融（dense / BM25 / hybrid / rerank）                           | `python scripts/eval_retrieval.py --retriever hybrid_rerank` |
+| 118 个单元测试（全部离线、不消耗 API 额度）                                           | `python -m pytest` |
 
 当前检索消融（30 条可回答样本）：R0 dense 的 Recall@1 70.0%、MRR 0.842；R3 混合检索 + rerank 的 Recall@1 80.0%、MRR 0.900、最小 k=2。完整分析与负结果见 [docs/retrieval-report-v2.md](docs/retrieval-report-v2.md)；**Recall@5 已饱和，不能当作「检索能力达标」的证据**（原因见第 9.3 节）。
 
 ## 5 分钟跑起来（从零开始）
+
+> 本机从零验收实际约 10 分钟，卡点与修复见 `docs/quickstart-acceptance.md`。
 
 **环境**：Python 3.13；Docker Desktop（可选）
 
@@ -102,19 +104,19 @@
 
 写 RAG 应用时会反复踩同一批坑。本项目把每个坑都收敛成一处可复用的实现：
 
-| 常见问题 | 本项目的处理 |
-| --- | --- |
+| 常见问题 | 本项目的处理                                                                              |
+| --- |-------------------------------------------------------------------------------------|
 | API Key 硬编码、或被误提交 | 只从 `.env` / 环境变量读；`Config`（pydantic）校验格式；`.gitignore` 忽略 `.env`，仓库只有 `.env.example` |
-| 报错分不清是配置问题、代码问题还是服务端问题 | 异常层级：`AppError` → `ConfigError` / `LLMError`（下分超时、认证、限流、余额、参数、5xx） |
-| 无差别重试，把不可恢复的错误也重试到超时 | 只有 `RETRYABLE`（超时 / 限流 / 5xx）才重试；401/400/402 立刻失败 |
-| 重试风暴、两层重试叠加 | 分级退避 + 随机抖动，并**关闭 OpenAI SDK 自带重试**（`max_retries=0`） |
-| 向量化接口不稳定、维度悄悄变了 | `EmbeddingClient` 对返回做**数量 + 维度自检**，429/5xx 才重试，4xx 立刻失败 |
-| 不同格式文档各写一套解析 | `DocumentLoader` 抽象基类 + 统一 `Document` 模型（markdown / pdf） |
-| 分块参数靠拍脑袋 | 三种策略可切换 + 可复现的对比实验 + 指标报告 |
-| 「分块看起来不错」但检索效果未知 | 建索引 + 50 条带金标区间和 gold_answer 的评测集 + Recall/MRR 报告 |
-| 换了分块策略，评测就失效 | 金标用**原文字符区间**标注，与块边界解耦，换策略仍可评测 |
-| 改了代码不知道有没有坏 | 110 个 pytest 用例 + `conftest.py` 共享 fixture，全部离线可跑 |
-| 出问题看不到过程 | 控制台 + 滚动文件日志（`logs/app.log`），格式含模块名与行号 |
+| 报错分不清是配置问题、代码问题还是服务端问题 | 异常层级：`AppError` → `ConfigError` / `LLMError`（下分超时、认证、限流、余额、参数、5xx）                  |
+| 无差别重试，把不可恢复的错误也重试到超时 | 只有 `RETRYABLE`（超时 / 限流 / 5xx）才重试；401/400/402 立刻失败                                   |
+| 重试风暴、两层重试叠加 | 分级退避 + 随机抖动，并**关闭 OpenAI SDK 自带重试**（`max_retries=0`）                                |
+| 向量化接口不稳定、维度悄悄变了 | `EmbeddingClient` 对返回做**数量 + 维度自检**，429/5xx 才重试，4xx 立刻失败                            |
+| 不同格式文档各写一套解析 | `DocumentLoader` 抽象基类 + 统一 `Document` 模型（markdown / pdf）                            |
+| 分块参数靠拍脑袋 | 三种策略可切换 + 可复现的对比实验 + 指标报告                                                           |
+| 「分块看起来不错」但检索效果未知 | 建索引 + 50 条带金标区间和 gold_answer 的评测集 + Recall/MRR 报告                                   |
+| 换了分块策略，评测就失效 | 金标用**原文字符区间**标注，与块边界解耦，换策略仍可评测                                                      |
+| 改了代码不知道有没有坏 | 118 个 pytest 用例 + `conftest.py` 共享 fixture，全部离线可跑                                   |
+| 出问题看不到过程 | 控制台 + 滚动文件日志（`logs/app.log`），格式含模块名与行号                                              |
 
 **定位**：学习项目，重点是把「可复用的地基 + 可量化的实验」做出来，而不是功能完整的问答产品。目前已经打通「检索 → 带引用生成 → 拒答 → 评测 → 失败分析 → 优化消融」的闭环，但仍是 10 篇小语料、50 条小样本上的方向性结论。
 
@@ -122,36 +124,37 @@
 
 ## 2. 主要功能（当前仓库真实已实现）
 
-| 功能 | 实现位置 | 说明 |
-| --- | --- | --- |
-| 配置校验 | `core/config.py`、`core/models.py` → `Config` | 读 `.env`，pydantic 校验：DeepSeek key 前缀与长度、智谱 key、base_url 协议、timeout、重试次数 |
-| 异常层级 | `core/exceptions.py` | `AppError` → `ConfigError` / `LLMError`（超时、认证、限流、余额、参数、5xx、未知） |
-| 错误分类 | `core/llm_client.py` → `classify_error()` | 把 SDK / httpx 异常按状态码翻译成项目自己的异常类型 |
-| LLM 调用与重试 | `core/llm_client.py` → `LLMClient.ask()` | 单轮对话、可选 system；默认 30s 超时、最多 4 次尝试；401/400/402 不重试；限流 10/20/40s、其他 1/2/4s，加 0–0.5s 抖动 |
-| 统一日志 | `core/logging_config.py` → `setup_logging()` | 控制台 + `logs/app.log`（5 MB 滚动，保留 3 个备份，UTF-8） |
+| 功能 | 实现位置 | 说明                                                                                                    |
+| --- | --- |-------------------------------------------------------------------------------------------------------|
+| 配置校验 | `core/config.py`、`core/models.py` → `Config` | 读 `.env`，pydantic 校验：DeepSeek key 前缀与长度、智谱 key、base_url 协议、timeout、重试次数                               |
+| 异常层级 | `core/exceptions.py` | `AppError` → `ConfigError` / `LLMError`（超时、认证、限流、余额、参数、5xx、未知）                                        |
+| 错误分类 | `core/llm_client.py` → `classify_error()` | 把 SDK / httpx 异常按状态码翻译成项目自己的异常类型                                                                      |
+| LLM 调用与重试 | `core/llm_client.py` → `LLMClient.ask()` | 单轮对话、可选 system；默认 30s 超时、最多 4 次尝试；401/400/402 不重试；限流 10/20/40s、其他 1/2/4s，加 0–0.5s 抖动                  |
+| 统一日志 | `core/logging_config.py` → `setup_logging()` | 控制台 + `logs/app.log`（5 MB 滚动，保留 3 个备份，UTF-8）                                                          |
 | 文档加载 | `core/loaders/` | `MarkdownLoader`（`.md`/`.markdown`，取首个 `# ` 作标题）、`PDFLoader`（`pypdf` 逐页抽取，插入 `<<<PAGE n>>>` 标记并记录页偏移） |
-| 固定分块 | `core/chunkers/fixed.py` | 按字符窗口切分，支持 overlap，跳过纯空白块；作为基线策略 |
-| 递归分块 | `core/chunkers/recursive.py` | 按分隔符优先级递归下切（`\n## ` → `\n### ` → `\n\n` → 句末标点 → 逗号 → 字符），切完再做短块合并 |
-| 语义分块 | `core/chunkers/semantic.py` | 按 Markdown 标题切段，超长段二次切分；无标题时按空行合并成段；填写 `Chunk.section` |
-| 短块合并 | `core/chunkers/base.py` → `merge_short_chunks()` | 小于 100 字的块尝试与相邻块合并（上限为 `chunk_size`），减少碎片块 |
-| 摄入编排 | `core/ingest.py` → `ingest()` / `pick_loader()` | 自动选 loader + 按策略分发 chunker，返回 `list[Chunk]` |
-| Embedding 客户端 | `core/embedding.py` → `EmbeddingClient` | 智谱 `embedding-3`，默认 1024 维，批量 ≤64 条；维度/数量自检；429/5xx/超时最多尝试 3 次（失败后等待 1、2 秒） |
-| 向量存储 | `core/vector_store.py` → `VectorStore` | FAISS `IndexFlatIP` + L2 归一化（等价余弦相似度）；`add` / `search` / `save` / `load`；索引与块元数据分两个文件落盘 |
-| 检索器 | `core/retrieval.py`、`core/bm25.py`、`core/reranker.py` | dense、BM25、hybrid（RRF）、rerank 包装器；`recall_k` 与 `top_k` 分离 |
-| 带引用 RAG | `core/rag.py`、`core/generator.py`、`core/prompts.py` | 检索 → 上下文预算裁剪 → prompt → 回答 → 引用解析 / 拒答判定 |
-| 上下文预算 | `core/context.py` | 按 score、token budget、floor 三种策略保留检索块；B2 默认 top-8 / 8000 tokens |
-| 建索引脚本 | `scripts/build_index.py` | 解析 `data/raw/test_corpus/*.md` → semantic 500/50 切块 → 批量向量化 → 保存 `data/index/faiss.*`，打印块数/耗时/预估成本 |
-| 检索评测脚本 | `scripts/eval_retrieval.py` | dense / bm25 / hybrid / hybrid_rerank 四种模式；计算 Recall@1/@3/@5、MRR、延迟 |
-| 端到端评测 | `eval/run_eval.py` | B0/B1/B2（及 B2 的预算、top-k、rerank 变体）一条命令跑 50 条；可导出 `--out` |
+| 固定分块 | `core/chunkers/fixed.py` | 按字符窗口切分，支持 overlap，跳过纯空白块；作为基线策略                                                                      |
+| 递归分块 | `core/chunkers/recursive.py` | 按分隔符优先级递归下切（`\n## ` → `\n### ` → `\n\n` → 句末标点 → 逗号 → 字符），切完再做短块合并                                    |
+| 语义分块 | `core/chunkers/semantic.py` | 按 Markdown 标题切段，超长段二次切分；无标题时按空行合并成段；填写 `Chunk.section`                                                |
+| 短块合并 | `core/chunkers/base.py` → `merge_short_chunks()` | 小于 100 字的块尝试与相邻块合并（上限为 `chunk_size`），减少碎片块                                                            |
+| 摄入编排 | `core/ingest.py` → `ingest()` / `pick_loader()` | 自动选 loader + 按策略分发 chunker，返回 `list[Chunk]`                                                           |
+| Embedding 客户端 | `core/embedding.py` → `EmbeddingClient` | 智谱 `embedding-3`，默认 1024 维，批量 ≤64 条；维度/数量自检；429/5xx/超时最多尝试 3 次（失败后等待 1、2 秒）                           |
+| 向量存储 | `core/vector_store.py` → `VectorStore` | FAISS `IndexFlatIP` + L2 归一化（等价余弦相似度）；`add` / `search` / `save` / `load`；索引与块元数据分两个文件落盘               |
+| 检索器 | `core/retrieval.py`、`core/bm25.py`、`core/reranker.py` | dense、BM25、hybrid（RRF）、rerank 包装器；`recall_k` 与 `top_k` 分离                                             |
+| 带引用 RAG | `core/rag.py`、`core/generator.py`、`core/prompts.py` | 检索 → 上下文预算裁剪 → prompt → 回答 → 引用解析 / 拒答判定                                                              |
+| 上下文预算 | `core/context.py` | 按 score、token budget、floor 三种策略保留检索块；B2 默认 top-8 / 8000 tokens                                        |
+| 建索引脚本 | `scripts/build_index.py` | 解析 `data/raw/test_corpus/*.md` → semantic 500/50 切块 → 批量向量化 → 保存 `data/index/faiss.*`，打印块数/耗时/预估成本    |
+| 检索评测脚本 | `scripts/eval_retrieval.py` | dense / bm25 / hybrid / hybrid_rerank 四种模式；计算 Recall@1/@3/@5、MRR、延迟                                   |
+| 端到端评测 | `eval/run_eval.py` | B0/B1/B2（及 B2 的预算、top-k、rerank 变体）一条命令跑 50 条；可导出 `--out`                                              |
 | 评测集 | `eval/dataset.jsonl` | 50 条：fact 18 / multi_hop 12 / unanswerable 10 / trap 10；含 `gold_spans`、`gold_answer`、`should_abstain` |
-| LLM-as-judge | `eval/judge.py`、`eval/citation_judge.py` | 固定 `deepseek-chat`，输出 JSON；分别判 answer correctness 和 citation support |
-| 失败归因 | `scripts/analyze_failures.py`、`docs/failure-analysis.md` | 把 B0/B1/B2 的失败按 OVER_ABSTAIN / CROSS_CHUNK / TRAP_NOT_CORRECTED 等归类 |
-| 评测维护脚本 | `scripts/validate_dataset_v2.py`、`retry_failed.py`、`recompute_metrics.py`、`score_citations.py` | 校验 50 条集、补跑失败项、无 API 重算指标、重跑 M2 |
-| 实验报告 | `docs/chunking-report.md`、`docs/retrieval-report-v2.md`、`docs/eval-report-v2.md`、`docs/interview-qa.md` | 分块对比、第 9 周检索消融、端到端评测与负结果、面试问答 |
-| 单元测试 | `tests/` + `pyproject.toml` | 110 个用例（20 个测试文件），覆盖配置、异常、重试、RAG、judge、BM25、RRF、rerank、budget 等 |
-| 命令行入口 | `main.py` | `argparse`：可选问题（默认「用一句话解释什么是大语言模型。」）+ `--system`；成功 0、失败 1、参数错误 2 |
-| Windows 启动脚本 | `run.bat` | 切 UTF-8、用 `.venv` 解释器运行 `main.py %*`、结束 `pause` |
-| 阶段 1 遗留示例 | `hello_llm.py` | 硬编码问题、只读进程环境变量、无错误处理；保留作最小调用示例 |
+| LLM-as-judge | `eval/judge.py`、`eval/citation_judge.py` | 固定 `deepseek-chat`，输出 JSON；分别判 answer correctness 和 citation support                                  |
+| 失败归因 | `scripts/analyze_failures.py`、`docs/failure-analysis.md` | 把 B0/B1/B2 的失败按 OVER_ABSTAIN / CROSS_CHUNK / TRAP_NOT_CORRECTED 等归类                                   |
+| 评测维护脚本 | `scripts/validate_dataset_v2.py`、`retry_failed.py`、`recompute_metrics.py`、`score_citations.py` | 校验 50 条集、补跑失败项、无 API 重算指标、重跑 M2                                                                       |
+| 实验报告 | `docs/chunking-report.md`、`docs/retrieval-report-v2.md`、`docs/eval-report-v2.md`、`docs/interview-qa.md` | 分块对比、第 9 周检索消融、端到端评测与负结果、面试问答                                                                         |
+| 架构与部署 | `docs/architecture.md`、`docs/quickstart-acceptance.md` | 架构图、扩容分析、5 分钟快速验收记录 |
+| 单元测试 | `tests/` + `pyproject.toml` | 118 个用例（21 个测试文件），覆盖配置、异常、重试、RAG、judge、BM25、RRF、rerank、budget 等                                       |
+| 命令行入口 | `main.py` | `argparse`：可选问题（默认「用一句话解释什么是大语言模型。」）+ `--system`；成功 0、失败 1、参数错误 2                                     |
+| Windows 启动脚本 | `run.bat` | 切 UTF-8、用 `.venv` 解释器运行 `main.py %*`、结束 `pause`                                                       |
+| 阶段 1 遗留示例 | `hello_llm.py` | 硬编码问题、只读进程环境变量、无错误处理；保留作最小调用示例                                                                        |
 
 **明确未实现**：流式输出、多轮对话、Agent 工具调用（第 11 周起）；生产级鉴权、任务队列和多用户隔离也不在本演示范围内。
 
@@ -370,7 +373,7 @@ python -m pytest -q       # 精简输出
 | `tests/test_metrics.py` | 9 | M1–M5 与分组统计 |
 | `tests/test_baselines.py` | 8 | B0/B1/B2 接口统一 |
 
-> 110 个用例全部离线通过（本机 `python -m pytest -q` 实测）；其中带 `tmp_path` 的用例依赖可写临时目录。
+> 118 个用例全部离线通过（本机 `python -m pytest -q` 实测）；其中带 `tmp_path` 的用例依赖可写临时目录。
 
 ### 3.11 输出约定
 
@@ -652,7 +655,7 @@ options:
 │   ├── chunking-report.md      # 分块策略对比报告
 │   ├── retrieval-report-v2.md  # 第 9 周检索消融与负结果
 │   └── eval-report-v2.md       # 第 9 周端到端评测报告
-├── tests/                      # 20 个测试文件、110 个用例
+├── tests/                      # 21 个测试文件、118 个用例
 │   ├── conftest.py             # fixture：fake_llm_client / no_sleep / make_http_error / make_doc / make_config
 │   ├── test_config.py          # 2
 │   ├── test_models.py          # 9
@@ -761,7 +764,7 @@ options:
 目前 50 条：fact 18、multi_hop 12、unanswerable 10、trap 10，位置在 `eval/dataset.jsonl`。每条有 `gold_spans`、`gold_answer`、`should_abstain`。
 
 **`pytest` 有用例报 `PermissionError`？**
-少数用例用 `tmp_path` 写临时目录；在权限受限的沙箱里会被拒，普通终端下 110 个用例全部通过。
+少数用例用 `tmp_path` 写临时目录；在权限受限的沙箱里会被拒，普通终端下 118 个用例全部通过。
 
 **`core/prompts.py` 是空的？**
 不是。现在包含 RAG 的 system prompt、引用编号规则、拒答规则和 trap 判断顺序（prompt v2）。
@@ -780,7 +783,7 @@ options:
 | 第 7 周 | 端到端问答 + 引用溯源 + 拒答 | ✅ 已完成 |
 | 第 8 周 | 50 条评测集 + B0/B1/B2 基线 + LLM-as-judge | ✅ 已完成 |
 | 第 9 周 | BM25 + RRF + rerank 消融、prompt v2、预算实验、报告 v2 | ✅ 已完成 |
-| 第 10 周 | FastAPI / Streamlit / Docker / 交付文档 | 🚧 进行中（API / UI / Docker 已完成） |
+| 第 10 周 | FastAPI / Streamlit / Docker / 交付文档 | ✅ 已完成 |
 | 第 11 周 | 手搓 agent loop + 工具调用 | ⏳ 未开始 |
 | 第 12 周 | workflow vs agent 对照实验 | ⏳ 未开始 |
 | 第 13 周 | 全链路 trace 与失败分析 | ⏳ 未开始 |
@@ -860,4 +863,4 @@ B2 相对 B1 只多对了 1 条 fact（+2.5pt），**不能宣称 B2 显著优�
 
 ---
 
-**文档说明**：本 README 只描述仓库中**已存在**的代码；命令与输出于 2026-12-15 前后在本机核对（`pytest` 110 个用例通过、`mypy .` 65 个文件零错误、`eval_retrieval` 的 R0–R3 结果见 `docs/retrieval-report-v2.md`）。早期第 6 周的分块矩阵以 `docs/chunking-report.md` 和脚本重跑为准。
+**文档说明**：本 README 只描述仓库中**已存在**的代码；命令与输出于 2026-12-20 前后在本机核对（`pytest` 118 个用例通过、`mypy .` 71 个文件零错误、`eval_retrieval` 的 R0–R3 结果见 `docs/retrieval-report-v2.md`）。早期第 6 周的分块矩阵以 `docs/chunking-report.md` 和脚本重跑为准。
