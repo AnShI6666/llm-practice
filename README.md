@@ -596,6 +596,29 @@ options:
 
 ---
 
+### 4.12 API：curl 真实返回
+
+启动 API：
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+```
+
+PowerShell 中先写一个 UTF-8 请求体文件，再用 `curl.exe` 发送：
+
+```powershell
+$body = '{"question":"手冲水温是多少？"}'
+$path = Join-Path $env:TEMP "llm-practice-ask.json"
+[System.IO.File]::WriteAllText($path, $body, [System.Text.UTF8Encoding]::new($false))
+curl.exe -s -X POST "http://127.0.0.1:8000/ask" -H "Content-Type: application/json" --data-binary "@$path"
+```
+
+真实返回（2026-12-20，样例索引 40 块）：
+
+```json
+{"question":"手冲水温是多少？","answer":"手冲水温的常用区间是 88–94 ℃ [1]。水温调高会让萃取更充分，酸味转苦 [1]；水温调低则萃取不足，风味偏酸 [1]。若喝起来太酸，可考虑把水温升高 2 ℃，或把研磨调细 [5]；太苦则降温 2 ℃，或把研磨调粗 [5]。","abstained":false,"citations":[{"marker":1,"chunk_id":"02-手冲咖啡入门指南_0002","doc_id":"02-手冲咖啡入门指南","start_char":287,"end_char":569,"quote":"## 二、四个核心变量\n\n手冲只有四个变量在动，理解它们，就理解了全部：\n\n| 变量 | 常用区间 | 调大的效果 | 调小的效果 |\n| --- | --- | --- | --- |\n| 研磨度 | 中细（白砂糖感） | 更淡、更薄、易苦 | 更浓、更厚、易涩 |\n| 水温 | 88–94 ℃ | 萃取更充分，酸转苦 | 萃取不足，偏酸 |\n| 粉水比 | 1:15 – 1:16 | 更淡 | 更浓 |\n| 时间 | 2:00 – 2:45 | 萃取更多 | 萃取不足 |\n\n**一次只动一个变量**。同时改水温和研磨度，你永远不知道是哪一项起了作用。\n\n"},{"marker":5,"chunk_id":"02-手冲咖啡入门指南_0004","doc_id":"02-手冲咖啡入门指南","start_char":845,"end_char":1070,"quote":"## 四、按味道反向调试\n\n这是最有用的部分。喝到问题，按下面这张表反查：\n\n- **太酸、像柠檬水** → 萃取不足。研磨调细，或水温升高 2 ℃。\n- **太苦、回味发干** → 过度萃取。研磨调粗，或水温降低 2 ℃。\n- **味道很淡、水感重** → 粉量不足或水流太快。加粉，或放慢注水。\n- **又酸又苦、层次混乱** → 萃取不均。注意布粉是否平整，注水是否稳定。\n- **涩、舌面发麻** → 细粉过多或水温过高。筛掉细粉，降温。\n\n"}],"invalid_markers":[],"prompt_tokens":1700,"completion_tokens":84,"latency_ms":2272}
+```
+
 ## 5. 项目结构
 
 ```text
